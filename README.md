@@ -8,15 +8,19 @@ Next.js + TypeScript. Butuh Node.js 20.9 ke atas (disarankan 22 LTS).
 Buka http://localhost:3000
 
 ## Login admin
-Isi `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di file `.env.local`.
-Peserta: daftar sendiri lewat menu Masuk > Daftar.
+Salin `.env.example` jadi `.env.local`. Untuk testing lokal tersedia dummy: `admin` / `1234` (ganti sebelum online).
+
+## Login peserta (dummy testing)
+Peserta: daftar sendiri lewat menu Masuk > Daftar, atau pakai dummy `peserta` / `1234` (juga `dinda.melati@example.test` / `1234`).
+Supaya data contohnya aktif: salin `private/contoh.json` ke `private/state.json` (isi 5 pendaftaran hadir untuk testing rating + event `Yoga for Mama Vol. 2` yang dibuka untuk testing daftar, QR, dan scan).
+Untuk testing QR: daftar di `Yoga for Mama Vol. 2` unggah bukti → admin menu `Peserta` setujui → QR muncul di `Tiket Saya` → admin `Absensi QR` pindai/masukkan kode.
 
 ## Foto
 `public/foto/` berisi foto dokumentasi asli. Minta izin orang di foto sebelum repo publik atau website online.
 Galeri di Tiket Saya masih memakai foto yang sama untuk semua event.
 
 ## Sebelum push ke GitHub
-`.env.local` dan isi `private/` sudah ada di `.gitignore`. Cek dengan `git status`.
+`.env.local`, `private/state.json`, dan `private/uploads/` sudah ada di `.gitignore`; hanya `private/contoh.json` (data dummy) yang ikut. Cek dengan `git status`.
 Push pakai git / VS Code Source Control. **Jangan drag-and-drop di web GitHub**, karena `.gitignore` tidak berlaku di sana.
 
 ## Penyimpanan
