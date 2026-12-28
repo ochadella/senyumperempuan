@@ -8,7 +8,7 @@ Next.js + TypeScript. Butuh Node.js 20.9 ke atas (disarankan 22 LTS).
 Buka http://localhost:3000
 
 ## Login admin
-Salin `.env.example` jadi `.env.local`. Untuk testing lokal tersedia dummy: `admin` / `1234` (ganti sebelum online).
+Salin `.env.example` jadi `.env.local`. Untuk testing lokal tersedia dummy: `syahrinasyahnil2002@gmail.com` / `1234` (ganti sebelum online).
 
 ## Login peserta (dummy testing)
 Peserta: daftar sendiri lewat menu Masuk > Daftar. Untuk testing lokal tersedia role dummy `peserta` / `1234` (juga `dinda.melati@example.test` / `1234`).
