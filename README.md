@@ -7,12 +7,14 @@ Next.js + TypeScript. Butuh Node.js 20.9 ke atas (disarankan 22 LTS).
     npm run dev
 Buka http://localhost:3000
 
-## Login admin
-Salin `.env.example` jadi `.env.local`. Untuk testing lokal tersedia dummy: `syahrinasyahnil2002@gmail.com` / `1234` (ganti sebelum online).
+## Akun testing (role)
+Role yang ada cuma 2: **admin** dan **peserta** (tidak ada login volunteer khusus; volunteer lewat form gabung yang diproses admin di tab `Volunteer`).
 
-## Login peserta (dummy testing)
-Peserta: daftar sendiri lewat menu Masuk > Daftar. Untuk testing lokal tersedia role dummy `peserta` / `1234` (juga `dinda.melati@example.test` / `1234`).
-Untuk testing QR: daftar event unggah bukti → admin menu `Peserta` setujui → QR muncul di `Tiket Saya` → admin `Absensi QR` pindai/masukkan kode.
+- Admin: `syahrinasyahnil2002@gmail.com` / `1234` — kelola event, verifikasi pembayaran, Absensi QR, keuangan.
+- Peserta (dummy utama): `peserta` / `1234` (alias `dinda.melati@example.test` / `1234`) — punya 5 event hadir untuk tes rating/kios bunga; bisa langsung tes daftar Yoga for Mama Vol. 2 → verifikasi admin → QR → scan.
+- Peserta baru: daftar sendiri lewat menu Masuk > Daftar (kode OTP dikirim ke email).
+
+Salin `.env.example` jadi `.env.local` untuk lokal; di Vercel isi Environment Variables `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SESSION_SECRET` lalu redeploy (ganti sebelum online).
 
 ## Foto
 `public/foto/` berisi foto dokumentasi asli. Minta izin orang di foto sebelum repo publik atau website online.
