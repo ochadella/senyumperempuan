@@ -1,0 +1,9 @@
+html body .masuk-kaca .masuk-isian { display: flex; flex-direction: column; gap: 14px; }
+html body .masuk-kaca .masuk-isian[hidden] { display: none; }
+.kotak-kode { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+html body .masuk-kaca .kotak-kode input { min-width: 0; height: 56px; padding: 0; text-align: center; font-size: 1.5rem; font-weight: 700; background: #fff; color: #5b1233; }
+html body .masuk-kaca .kotak-kode input::placeholder { color: #b98aa0; }
+html body .masuk-kaca .masuk-info { padding: 8px 12px; border-radius: 10px; background: #ffffff1f; color: #fff; }
+html body .masuk-kaca button.masuk-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 13px !important; border: 1px solid #dadce0 !important; border-radius: 99px !important; background: #fff !important; color: #1f1f1f !important; box-shadow: none !important; font-weight: 700; }
+html body .masuk-kaca button.masuk-google img { width: 20px; height: 20px; }
+html body .masuk-kaca button.masuk-tautan { align-self: center; width: auto; min-height: 0; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #f7c3da !important; font-size: 0.85rem; text-decoration: underline; }

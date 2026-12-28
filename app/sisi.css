@@ -1,0 +1,114 @@
+html body .admin:has(.sisi) { grid-template-columns: 250px minmax(0, 1fr); background: #f8f5f7; }
+html body .admin:has(.sisi.kecil) { grid-template-columns: 92px minmax(0, 1fr); }
+html body .admin aside.sisi { position: sticky; top: 0; display: flex; flex-direction: column; gap: 0; height: 100vh;
+  overflow: hidden auto; padding: 18px 0; border-radius: 0 28px 28px 0; color: #fff;
+  background: radial-gradient(circle at 20% 0, #b23a72, transparent 55%), linear-gradient(170deg, #7a1d4b, #2e0a1d); }
+.kepala-sisi { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0 14px 26px; }
+html body .admin aside.sisi .kepala-sisi img { width: 160px; margin: 0; }
+html body .admin aside.sisi .lipat { display: flex; flex: none; align-items: center; justify-content: center;
+  width: 34px; height: 34px; min-width: 0; min-height: 0; padding: 0 !important; border-radius: 50% !important;
+  background: #fff !important; color: #7a1d4b !important; box-shadow: 0 4px 12px #0004 !important; }
+.sisi .lipat svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6;
+  stroke-linecap: round; stroke-linejoin: round; }
+.sisi nav, .sisi .anak, .sisi .bawah { display: flex; flex-direction: column; }
+.sisi nav { gap: 10px; }
+html body .admin aside.sisi button { display: flex; align-items: center; justify-content: flex-start; margin: 0;
+  border: 0; box-shadow: none; background: transparent; color: #fbe6ef; font-size: 0.95rem; font-weight: 500;
+  text-align: left; transform: none; }
+html body .admin aside.sisi .induk { position: relative; width: calc(100% - 28px); margin: 0 14px;
+  padding: 13px 18px; border-radius: 99px; background: #ffffff14; }
+html body .admin aside.sisi .induk:hover { background: #ffffff29; }
+html body .admin aside.sisi .grup.aktif > .induk { width: calc(100% - 14px); margin-right: 0;
+  border-radius: 99px 0 0 99px; background: #f8f5f7; color: #5b1233; font-weight: 700; }
+.sisi .grup.aktif > .induk::before, .sisi .grup.aktif > .induk::after { content: ''; position: absolute; right: 0;
+  width: 22px; height: 22px; pointer-events: none; }
+.sisi .grup.aktif > .induk::before { bottom: 100%;
+  background: radial-gradient(circle at 0 0, transparent 21.5px, #f8f5f7 22px); }
+.sisi .grup.aktif > .induk::after { top: 100%;
+  background: radial-gradient(circle at 0 100%, transparent 21.5px, #f8f5f7 22px); }
+.sisi .anak { display: none; gap: 2px; margin: 8px 14px 0 30px; padding-left: 10px; border-left: 2px solid #ffffff33; }
+.sisi .terbuka .anak { display: flex; }
+html body .admin aside.sisi .anak button { width: 100%; padding: 9px 14px; border-radius: 99px; font-size: 0.9rem; }
+html body .admin aside.sisi .anak button.pilih { background: #ffffff2b; color: #fff; font-weight: 700; }
+html body .admin aside.sisi em { margin-left: auto; padding: 0 8px; border-radius: 99px; background: #ff8fb8;
+  color: #3d0c24; font-size: 0.72rem; font-style: normal; font-weight: 700; }
+.sisi s { width: 8px; height: 8px; margin-left: auto; border: solid currentColor; border-width: 0 2px 2px 0;
+  rotate: -45deg; transition: rotate 0.2s; }
+.sisi em + s { margin-left: 12px; }
+.sisi .terbuka s { rotate: 45deg; }
+.sisi .bawah { gap: 8px; margin-top: auto; padding-top: 24px; }
+.sisi .bawah p { margin: 8px 14px 0; padding: 12px 14px; border-radius: 16px; background: #ffffff14; }
+.sisi .bawah p span { display: block; font-size: 0.75rem; overflow-wrap: anywhere; }
+@media (min-width: 901px) {
+  .sisi.kecil .kepala-sisi img, .sisi.kecil .induk span, .sisi.kecil em, .sisi.kecil s, .sisi.kecil .anak,
+  .sisi.kecil .bawah p { display: none !important; }
+  .sisi.kecil .kepala-sisi { justify-content: center; }
+  .sisi.kecil .ikon-menu { margin: 0; }
+}
+@media (max-width: 900px) {
+  html body .admin:has(.sisi) { display: block; }
+  html body .admin aside.sisi { z-index: 5; flex-direction: row; flex-wrap: wrap; gap: 6px; height: auto;
+    padding: 10px; border-radius: 0 0 22px 22px; }
+  .kepala-sisi, .sisi .bawah p { display: none; }
+  .sisi nav, .sisi .grup, .sisi .bawah { display: contents; }
+  html body .admin aside.sisi .induk, html body .admin aside.sisi .grup.aktif > .induk { width: auto; margin: 0;
+    padding: 9px 14px; border-radius: 99px; white-space: nowrap; }
+  .sisi .grup.aktif > .induk::before, .sisi .grup.aktif > .induk::after { display: none; }
+  .sisi .anak { order: 1; flex-direction: row; flex-wrap: wrap; width: 100%; margin: 4px 0 0; padding: 0; border: 0; }
+  .sisi .grup:not(.terbuka) .anak { display: none; }
+  html body .admin aside.sisi .anak button { width: auto; padding: 7px 12px; }
+  .sisi s { margin-left: 8px; }
+}
+@media (min-width: 901px) {
+  html body .admin:has(.sisi) { display: block; min-height: 100vh; padding-left: 250px; }
+  html body .admin:has(.sisi.kecil) { padding-left: 92px; }
+  html body .admin aside.sisi { position: fixed; top: 0; bottom: 0; left: 0; z-index: 5; width: 250px; height: auto;
+    border-radius: 0; }
+  html body .admin aside.sisi.kecil { width: 92px; }
+}
+.sisi nav h6 { margin: 12px 30px 2px; color: #ffb9d3; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+html body .admin aside.sisi .grup > .induk { padding-block: 9px; }
+.sisi nav { gap: 3px; }
+.sisi .bawah { padding-top: 14px; }
+@media (min-width: 901px) { .sisi.kecil nav h6 { display: none; } }
+@media (max-width: 900px) { .sisi nav h6 { display: none; } }
+@media (min-width: 901px) {
+  html body .admin aside.sisi { padding: 10px 0; }
+  .sisi > * { flex: none; }
+  .kepala-sisi { margin-bottom: 6px; }
+  html body .admin aside.sisi .kepala-sisi img { width: 128px; }
+  .sisi nav { gap: 2px; }
+  .sisi nav h6 { margin: 7px 30px 1px; font-size: 0.65rem; }
+  html body .admin aside.sisi .grup > .induk, html body .admin aside.sisi .bawah .induk { min-height: 0; height: 31px; padding-block: 0 !important; font-size: 0.88rem; }
+  .sisi .bawah { gap: 3px; padding-top: 8px; }
+  .sisi .bawah p { display: none; }
+}
+html body .admin aside.sisi .grup:not(.aktif) > .induk, html body .admin aside.sisi .bawah .induk { background: transparent !important; }
+html body .admin aside.sisi .grup:not(.aktif) > .induk:hover, html body .admin aside.sisi .bawah .induk:hover { color: #fff; font-weight: 700; }
+@media (min-width: 901px) {
+  html body .admin aside.sisi { padding: 16px 0; }
+  .kepala-sisi { margin-bottom: 14px; }
+  .sisi nav { gap: 5px; }
+  .sisi nav h6 { margin: 18px 30px 5px; }
+  html body .admin aside.sisi .grup > .induk, html body .admin aside.sisi .bawah .induk { height: 38px; }
+  .sisi .bawah { gap: 5px; padding-top: 18px; }
+}
+html body .admin aside.sisi button.saya { flex: none; gap: 12px; height: auto; margin: 0 14px 16px; padding: 10px 12px !important; border: 0 !important; border-radius: 18px !important; background: #ffffff1c !important; color: #fff !important; text-align: left; }
+html body .admin aside.sisi button.saya.aktif { background: #fff !important; color: #6d1a3f !important; }
+.sisi .saya i { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fbe0ea; color: #8e1d52; font-style: normal; font-weight: 800; }
+.sisi .saya span { min-width: 0; }
+.sisi .saya b, .sisi .saya small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sisi .saya small { font-size: 0.75rem; opacity: 0.75; }
+@media (min-width: 761px) {
+  html body .admin aside.sisi.kecil button.saya { justify-content: center; padding: 8px !important; }
+  .sisi.kecil .saya span { display: none; }
+}
+@media (min-width: 761px) and (max-height: 1000px) {
+  html body .admin aside.sisi .induk { height: 34px; }
+  html body .admin aside.sisi nav { gap: 4px; }
+  html body .admin aside.sisi nav h6 { margin-top: 10px; margin-bottom: 4px; }
+  html body .admin aside.sisi .kepala-sisi { margin-bottom: 14px; }
+  html body .admin aside.sisi button.saya { margin-bottom: 8px; padding: 7px 12px !important; }
+  .sisi .bawah { gap: 4px; padding-top: 8px; }
+}
+html body .admin aside.sisi { overflow-y: auto; }

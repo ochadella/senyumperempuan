@@ -1,0 +1,12 @@
+html body .profil-kotak .kotak-kode { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
+html body .profil-kotak .kotak-kode input { width: 100%; min-width: 0; height: 54px; margin: 0; padding: 0; border: 2px solid #efc3d3; border-radius: 12px; text-align: center; font-size: 1.4rem; font-weight: 700; color: #5b1233; background: #fff; }
+html body .profil-kotak button.sandi-ulang { display: block; width: auto; min-height: 0; margin: 10px 0 0; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #8e1d52 !important; text-decoration: underline; }
+.sandi-latar { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: #3d0d2499; }
+html body .profil-kotak .sandi-popup { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(420px, 100%); padding: 34px 28px; border-radius: 30px; background: #fff; text-align: center; }
+.sandi-popup > svg { width: 66px; height: 66px; padding: 16px; border-radius: 22px; background: #fde8f0; fill: none; stroke: #a92d63; stroke-width: 1.8; stroke-linejoin: round; }
+.sandi-popup h3, .sandi-popup p { margin: 0 !important; overflow-wrap: anywhere; }
+html body .profil-kotak .sandi-popup .kotak-kode { width: 100%; margin: 6px 0; }
+.sandi-galat { color: #b4233b; font-weight: 700; }
+html body .profil-kotak .sandi-popup button.sandi-ulang { margin: 0; }
+html body .admin .profil-admin .sandi-popup button.sandi-tutup, html body .profil-kotak .sandi-popup button.sandi-tutup { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; min-width: 0; min-height: 0; margin: 0; padding: 0 !important; border-radius: 50% !important; background: #f8eef2 !important; color: #8e1d52 !important; }
+html body .admin .profil-admin .sandi-popup button.sandi-ulang { border: 0 !important; background: none !important; color: #8e1d52 !important; }

@@ -1,0 +1,27 @@
+.hasil-scan { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; background: #3d0d24b3; text-align: center; cursor: pointer; }
+.hasil-scan div { width: min(420px, 90vw); padding: 34px 26px; border-radius: 28px; background: #fff; box-shadow: 0 30px 70px #00000055; }
+.hasil-scan i { display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; background: #1f9d63; color: #fff; font: 800 3.4rem/1 sans-serif; }
+.hasil-scan.gagal i { background: #d63a4f; }
+.hasil-scan h2 { margin: 0 0 8px; font-size: 1.8rem; color: #3d1227; }
+.hasil-scan p { margin: 0; font-weight: 700; color: #7d6872; }
+.pindai { display: flex; flex-direction: column; gap: 18px; max-width: 860px; margin: 16px auto 0; }
+.pindai-panel { display: flex; align-items: center; justify-content: center; gap: 40px; padding: 30px; border-radius: 28px; background: linear-gradient(160deg, #74234a, #3a0f24); color: #fff; text-align: center; }
+.pindai-panel:has(video) .bingkai-qr, .pindai-panel:has(video) h2 { display: none; }
+.pindai-isi { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 420px; }
+.pindai-isi h2, .pindai-isi p { margin: 0; color: #fff; }
+.pindai-isi > div { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+html body .admin .pindai-isi > div > button { order: 2; margin: 0; background: #fff !important; color: #74234a !important; }
+.pindai-isi video.camera { width: 100%; margin: 0; border-radius: 20px; }
+.pindai-isi .error { color: #ffd3e0; }
+.pindai-isi form { display: flex; gap: 10px; width: 100%; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.pindai-isi input { flex: 1; min-width: 0; margin: 0; }
+.pindai-isi form button { flex: none; width: auto; margin: 0; }
+.antrean { padding: 22px 26px; border-radius: 28px; background: #fff; }
+.antrean h3 { margin: 0 0 8px; }
+.antrean h3 small { font-weight: 500; color: #8a7580; }
+.antrean ul { max-height: 420px; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.antrean li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #f6e1ea; }
+.antrean li i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fde8f0; color: #8e1d52; font-style: normal; font-weight: 700; }
+.antrean time { color: #8a7580; }
+html body .antrean .absen { padding: 4px 14px; border-radius: 99px; background: #1f9d63; color: #fff; font-weight: 700; font-size: 0.82rem; }
+@media (max-width: 760px) { .pindai-panel { flex-direction: column; gap: 18px; } }

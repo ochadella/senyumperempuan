@@ -1,0 +1,17 @@
+.cerita > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; margin-top: 40px; }
+.cerita article { position: relative; width: min(330px, 100%); height: 500px; }
+.cerita article::before { content: ''; position: absolute; left: 0; right: 0; top: 330px; bottom: 0; background: #6d123f; border-radius: 0 0 20px 20px; }
+.cerita .tutup-amplop { position: absolute; left: 0; right: 0; top: 190px; height: 141px; background: #6d123f; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.cerita .polaroid { position: absolute; z-index: 2; left: 30px; right: 30px; top: 0; height: 430px; padding: 14px 14px 0; background: #fff;
+  box-shadow: 0 14px 28px #3d0d2440; text-align: center; rotate: -2deg; }
+.cerita article:nth-child(even) .polaroid { rotate: 2deg; }
+.cerita .polaroid > div { height: 240px; padding: 0 14px; background: #fbe0ea; overflow: hidden; }
+.cerita .buket-rangkai { max-width: 210px; margin-top: 24px; }
+.cerita .polaroid span { display: block; margin-top: 6px; color: #f4b321; font-size: 1.4rem; }
+.cerita .polaroid em { color: #e8d3dc; font-style: normal; }
+.cerita .polaroid p { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  font: italic 500 1rem / 1.5 'Playfair Display Variable', serif; }
+.cerita .saku { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 170px; border-radius: 0 0 20px 20px;
+  background: linear-gradient(#b7437a, #8e1d52); clip-path: polygon(0 0, 50% 36%, 100% 0, 100% 100%, 0 100%); }
+.cerita footer { position: absolute; z-index: 4; left: 0; right: 0; bottom: 20px; color: #fff; text-align: center; }
+.cerita footer b, .cerita footer small { display: block; }

@@ -1,0 +1,11 @@
+.grup-wa > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;
+  max-width: 960px; margin: 24px auto 0; }
+.grup-wa a { display: grid; gap: 6px; justify-items: center; padding: 30px 20px; border-radius: 36px;
+  background: linear-gradient(160deg, #a92862, #6d123f); color: #fff; text-align: center; text-decoration: none;
+  box-shadow: 0 14px 30px #8e1d5230; transition: transform .2s; }
+.grup-wa a:hover { transform: translateY(-4px); }
+.grup-wa b { font-size: 1.2rem; }
+.grup-wa span { opacity: .85; }
+.grup-wa i { margin-top: 10px; padding: 9px 20px; border-radius: 99px; background: #fff; color: #8e1d52;
+  font-style: normal; font-weight: 700; }
+.grup-wa a img { width: 170px; height: 170px; margin-top: 10px; padding: 8px; border-radius: 18px; background: #fff; }

@@ -1,0 +1,7 @@
+dialog.konfirmasi { width: min(420px, calc(100% - 32px)); padding: 28px 26px 22px; border: 0; border-radius: 26px; background: linear-gradient(180deg, #ffe3ee, #fff 55%); color: #3d1227; text-align: center; box-shadow: 0 30px 70px #3d0d2455; }
+dialog.konfirmasi::backdrop { background: #3d0d2466; backdrop-filter: blur(4px); }
+dialog.konfirmasi img { width: 140px; margin: 0 auto; }
+dialog.konfirmasi p { margin: 16px 0 22px; font-size: 1.1rem; font-weight: 700; }
+dialog.konfirmasi div { display: flex; justify-content: center; gap: 12px; }
+html body dialog.konfirmasi button { flex: 1; margin: 0; padding: 12px !important; border: 2px solid #8e1d52 !important; border-radius: 99px !important; background: #fff !important; color: #8e1d52 !important; box-shadow: none !important; font-weight: 700; }
+html body dialog.konfirmasi button[value='ya'] { background: #8e1d52 !important; color: #fff !important; }

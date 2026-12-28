@@ -1,0 +1,42 @@
+.vl-atas { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+html body .admin > section .vl-atas button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; margin: 0; padding: 20px !important; border: 2px solid transparent !important; border-radius: 24px !important; background: #fff !important; box-shadow: 0 12px 30px #5b123314; color: #5b1233 !important; text-align: left; }
+html body .admin > section .vl-atas button.aktif { border-color: #a92d63 !important; }
+html body .admin > section .vl-atas button.vl-utama { justify-content: space-between; background: linear-gradient(140deg, #b23a72, #4a0d29) !important; color: #fff !important; }
+.vl-utama strong { font-size: 3.6rem; line-height: 1; }
+.vl-utama small { padding: 5px 12px; border-radius: 99px; background: #ffd76a; color: #4a2a00; font-weight: 700; }
+.vl-status svg { width: 40px; height: 40px; padding: 9px; border-radius: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vl-status strong { font-size: 2.1rem; line-height: 1; }
+.vl-status span { font-size: 0.9rem; font-weight: 600; }
+.vl-status i { display: block; width: 100%; height: 8px; overflow: hidden; border-radius: 99px; background: #f4e8ed; }
+.vl-status em { display: block; height: 100%; border-radius: 99px; }
+.vl-baru svg { background: #fff0c2; color: #9a6a00; }
+.vl-baru em { background: #f0b429; }
+.vl-dihubungi svg { background: #dcecff; color: #1d4f8c; }
+.vl-dihubungi em { background: #3b82d6; }
+.vl-diterima svg { background: #d9f2e1; color: #1d6b3a; }
+.vl-diterima em { background: #1f9d63; }
+.vl-ditolak svg { background: #ffdfe2; color: #9c1c2e; }
+.vl-ditolak em { background: #d63a4e; }
+.vl-tengah { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 22px; }
+.vl-kotak { min-width: 0; padding: 22px; border-radius: 24px; background: #fff; box-shadow: 0 12px 30px #5b123314; }
+.vl-kotak h3 { margin: 0 0 14px; font-size: 1rem; }
+.vl-peran { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+html body .admin > section .vl-peran button { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 14px !important; border: 2px solid transparent !important; border-radius: 18px !important; background: #fdf1f5 !important; color: #5b1233 !important; text-align: left; }
+html body .admin > section .vl-peran button.aktif { border-color: #a92d63 !important; background: #fbe0ea !important; }
+.vl-peran svg { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: #fff; fill: none; stroke: #a92d63; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vl-peran strong { font-size: 1.5rem; }
+.vl-kotak ul { margin: 0; padding: 0; list-style: none; }
+.vl-kotak li { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.vl-kotak li + li { border-top: 1px solid #f6e1ea; }
+.vl-kotak li i { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(150deg, #f08bb3, #a52a60); color: #fff; font-style: normal; font-weight: 700; }
+.vl-kotak li span { flex: 1; min-width: 0; }
+.vl-kotak li small { display: block; color: #8a7580; }
+.vl-kotak li a { padding: 7px 18px; border-radius: 99px; background: #1f9d63; color: #fff; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+.vl-kotak p { color: #8a7580; }
+@media (max-width: 1100px) {
+  .vl-atas { grid-template-columns: 1fr 1fr; }
+  .vl-utama { grid-column: 1 / -1; }
+  .vl-tengah, .vl-peran { grid-template-columns: 1fr; }
+}
+html body .admin .vl-tabel .aksi { flex-wrap: nowrap; gap: 8px; }
+html body .admin .vl-tabel td, html body .admin .vl-tabel th { padding-left: 12px; padding-right: 12px; }

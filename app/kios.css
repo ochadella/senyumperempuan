@@ -1,0 +1,56 @@
+.kios { margin-top: 26px; overflow: hidden; border-radius: 0 0 36px 36px; background: #fff6f0; box-shadow: 0 20px 40px #8e1d5225; }
+.tenda { height: 66px; background: repeating-linear-gradient(90deg, #8e1d52 0 64px, #fbe0ea 64px 128px);
+  -webkit-mask: radial-gradient(32px at 32px 34px, #000 98%, #0000) 0 0 / 64px 100%, linear-gradient(#000 0 34px, #0000 34px);
+  mask: radial-gradient(32px at 32px 34px, #000 98%, #0000) 0 0 / 64px 100%, linear-gradient(#000 0 34px, #0000 34px); }
+.nama-kios { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.nama-kios img { height: 42px; }
+.nama-kios b { font: italic 700 1.9rem 'Playfair Display Variable', serif; color: #8e1d52; }
+.isi-kios { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr); gap: 22px; align-items: center;
+  padding: 16px 22px 30px; }
+.rak-kios > div { display: flex; justify-content: center; margin-bottom: 16px; border-bottom: 14px solid #b98155;
+  border-radius: 4px; box-shadow: 0 12px 14px -8px #3d0d2440; }
+html body .rak-kios button { flex: 0 1 112px; display: grid; gap: 4px; align-content: start; min-width: 0; margin: 0;
+  padding: 0 2px 6px !important; border: 0 !important; background: none !important; box-shadow: none !important;
+  color: #8e1d52 !important; font-size: 0.74rem; font-weight: 800; line-height: 1.2; touch-action: pan-y; cursor: pointer; }
+.wadah { position: relative; display: block; aspect-ratio: 46 / 36; }
+.wadah img { position: absolute; pointer-events: none; }
+.wadah img:first-child { left: 0; bottom: 0; width: 100%; }
+.wadah .b1, .wadah .b2, .wadah .b3 { top: 8%; width: 44%; height: 66%; object-fit: contain; }
+.wadah .b1 { left: 8%; rotate: -16deg; }
+.wadah .b2 { left: 28%; top: 0; }
+.wadah .b3 { left: 48%; rotate: 16deg; }
+.dibawa { position: fixed; z-index: 4000; width: 96px; translate: -50% -50%; pointer-events: none;
+  filter: drop-shadow(0 14px 12px #3d0d2455); }
+.alat-bunga { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 42px; margin: 10px 0;
+  font-size: 0.85rem; text-align: center; }
+html body .alat-bunga button { width: auto; margin: 0; padding: 7px 14px !important; border: 0 !important; border-radius: 99px !important;
+  background: #fff !important; color: #8e1d52 !important; box-shadow: 0 4px 10px #3d0d2420 !important; }
+.pilih-pita { display: flex; justify-content: center; gap: 4px; }
+html body .pilih-pita button { display: grid; justify-items: center; width: auto; margin: 0; padding: 6px 10px !important;
+  border: 2px solid transparent !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important;
+  color: #3d1227 !important; font-size: 0.8rem; }
+html body .pilih-pita button.aktif { border-color: #8e1d52 !important; background: #fbe0ea !important; }
+.pilih-pita img { width: 52px; }
+.kartu-kios { padding: 24px; background: #fffdf8; box-shadow: 0 14px 28px #3d0d2428; text-align: center; }
+.kartu-kios small { letter-spacing: 3px; color: #a97d5a; font-weight: 700; }
+.kartu-kios h3 { margin: 4px 0; }
+.kartu-kios p { margin: 4px 0 10px; font-size: 0.75rem; opacity: 0.7; }
+.bintang { display: flex; justify-content: center; }
+html body .bintang button { width: auto; margin: 0; padding: 0 3px !important; border: 0 !important; background: none !important;
+  box-shadow: none !important; color: #e8d3dc !important; font-size: 2.3rem; line-height: 1.2; }
+html body .bintang button.nyala { color: #f4b321 !important; }
+html body .kartu-kios textarea { width: 100%; min-height: 136px; margin: 10px 0; padding: 0 4px; border: 0; border-radius: 0;
+  font: italic 500 1.05rem / 34px 'Playfair Display Variable', serif; box-shadow: none;
+  background: repeating-linear-gradient(transparent 0 33px, #d9bfa5 33px 34px); background-attachment: local; }
+.kartu-kios label { display: flex; justify-content: center; gap: 8px; font-size: 0.85rem; }
+.kartu-kios label input { width: auto; }
+html body .kartu-kios button.kirim-buket { width: 100%; }
+@media (max-width: 1100px) {
+  .isi-kios { grid-template-columns: minmax(0, 1fr); }
+  .kartu-kios { width: min(440px, 100%); margin: 0 auto; }
+}
+@media (max-width: 420px) {
+  .isi-kios { padding: 12px 10px 24px; }
+  .rak-kios > div { flex-wrap: wrap; }
+  html body .rak-kios button { flex: 1 1 60px; min-width: 56px; }
+}

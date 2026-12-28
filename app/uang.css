@@ -1,0 +1,52 @@
+.um-kartu { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 16px; }
+.um-kartu article { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 200px; padding: 20px; border-radius: 24px; background: #fff; box-shadow: 0 12px 30px #5b123314; }
+.um-atas { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 0.9rem; }
+.um-kartu .um-atas em { padding: 3px 10px; border-radius: 99px; background: #fde8f0; color: #8e1d52; font-size: 0.72rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+.um-kartu strong { color: #5b1233; font-size: 1.9rem; line-height: 1.1; white-space: nowrap; }
+.um-kartu small { margin-top: auto; color: #8a7580; }
+.um-kartu article.um-utama { position: relative; overflow: hidden; padding-bottom: 66px; background: linear-gradient(140deg, #b23a72, #4a0d29); color: #fff; }
+.um-utama strong { color: #fff; font-size: 2.3rem; }
+.um-kartu .um-utama small { margin: 0; color: #ffd3e3; }
+.um-kartu .um-utama header em { background: #ffd76a; color: #4a2a00; }
+.um-utama svg { position: absolute; right: 0; bottom: 0; left: 0; width: 100%; height: 60px; }
+.um-utama polygon { fill: #ffffff1f; }
+.um-utama polyline { fill: none; stroke: #ff9fc4; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.um-orang { display: flex; flex-wrap: wrap; gap: 2px; }
+.um-orang svg { width: 13px; height: 13px; fill: #f2dbe4; }
+.um-orang svg.isi { fill: #a92d63; }
+.um-lajur { height: 12px; margin-top: auto; overflow: hidden; border-radius: 99px; background: #f6e3ea; }
+.um-lajur + small { margin-top: 0 !important; }
+.um-lajur i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #d6407c, #8e1d52); }
+.um-lajur.dua i { background: linear-gradient(90deg, #35b877, #1f9d63); }
+.um-grafik { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 16px; }
+.um-grafik section { padding: 22px; border-radius: 24px; background: #fff; box-shadow: 0 12px 30px #5b123314; }
+.um-grafik h3 { margin: 0 0 14px; font-size: 1rem; }
+.um-batang { display: flex; align-items: stretch; gap: 10px; height: 170px; }
+.um-batang div { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
+.um-batang i { width: 100%; max-width: 30px; border-radius: 10px; background: linear-gradient(#d6407c, #7a1d4b); }
+.um-batang i.puncak { background: linear-gradient(#ffd76a, #f0a91e); }
+.um-batang b { color: #5b1233; font-size: 0.7rem; white-space: nowrap; }
+.um-batang small { color: #8a7580; font-size: 0.7rem; }
+.um-kuota { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.um-kuota h3 { align-self: flex-start; }
+.um-kuota svg { width: 100%; max-width: 210px; fill: none; stroke: #f6e3ea; stroke-width: 22; }
+.um-kuota svg path + path { stroke: #a92d63; }
+.um-kuota strong { margin-top: -34px; color: #5b1233; font-size: 1.9rem; }
+.um-kuota small { margin-top: 8px; color: #8a7580; }
+@media (max-width: 1250px) { .um-kartu { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 800px) { .um-kartu, .um-grafik { grid-template-columns: minmax(0, 1fr); } }
+.um-atas span { display: flex; align-items: center; gap: 10px; }
+.um-atas svg { position: static; flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 12px; background: #fde8f0; fill: none; stroke: #a92d63; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.um-utama .um-atas svg { background: #ffffff24; stroke: #fff; }
+.um-grafik { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.um-batang { position: relative; }
+.um-batang u { position: absolute; right: 0; left: 0; bottom: 22px; border-top: 1px dashed #f0d6e0; text-decoration: none; }
+.um-batang u:nth-child(2) { bottom: 68px; }
+.um-batang u:nth-child(3) { bottom: 114px; }
+.um-batang div { position: relative; }
+.um-sorot ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.um-sorot li { padding: 11px 14px; border-radius: 16px; background: #fdf4f7; }
+.um-sorot li span { display: block; color: #8a7580; font-size: 0.78rem; }
+.um-sorot li b { color: #5b1233; }
+@media (max-width: 1250px) { .um-grafik { grid-template-columns: 1fr 1fr; } .um-grafik section:first-child { grid-column: 1 / -1; } }
+@media (max-width: 800px) { .um-grafik { grid-template-columns: minmax(0, 1fr); } }

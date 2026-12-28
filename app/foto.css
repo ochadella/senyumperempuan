@@ -1,0 +1,24 @@
+.profil-sampul > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+html body .profil-kepala .ganti-sampul { position: absolute; top: 16px; right: 16px; z-index: 2; display: flex; align-items: center; gap: 8px; width: auto; margin: 0; padding: 9px 16px; border-radius: 99px; background: #fffffff2; color: #6d1a3f; font-size: 0.85rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px #3d0d2426; }
+.potret-saya { position: relative; z-index: 2; width: fit-content; margin-left: 34px; }
+html body .potret-saya .profil-huruf { margin-left: 0; overflow: hidden; }
+.potret-saya .profil-huruf img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+html body .profil-kepala .ganti-foto { position: absolute; right: 0; bottom: 4px; display: grid; place-items: center; width: 38px; height: 38px; margin: 0; border: 3px solid #fff; border-radius: 50%; background: #8e1d52; color: #fff; cursor: pointer; }
+.profil-kepala label svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.profil-kepala label input[type='file'] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.profil-kepala label:focus-within { outline: 3px solid #ff8fb8; }
+.sisi .saya i { overflow: hidden; }
+.sisi .saya i img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+html body header nav button.ikon-profil .foto-nav { width: 100%; height: 100%; margin: 0; border-radius: 50%; object-fit: cover; }
+html body header nav button.ikon-profil:has(.foto-nav) { overflow: hidden; padding: 0 !important; }
+@media (max-width: 760px) {
+  .potret-saya { margin-left: 0; }
+}
+html body header nav button.ikon-profil { position: relative; }
+html body header nav button.ikon-profil:has(.tanda-seru) { overflow: visible; }
+.tanda-seru { position: absolute; top: -5px; right: -5px; z-index: 2; display: grid; place-items: center; width: 19px; height: 19px; border: 2px solid #fff; border-radius: 50%; background: #e0283f; color: #fff; font-size: 0.72rem; font-weight: 800; }
+.profil-seru { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 16px 20px; border: 2px solid #f4b3bd; border-radius: 20px; background: #fff0f2; color: #8f1528; }
+.profil-seru b { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #e0283f; color: #fff; font-size: 1.2rem; }
+html body .profil-form label.kosong { color: #d0243c; }
+html body .profil-form label.kosong :is(input, textarea) { border-bottom-color: #e0283f; }
+html body .profil-form label.kosong::after { content: '! Belum diisi'; display: block; margin-top: 4px; font-size: 0.75rem; }

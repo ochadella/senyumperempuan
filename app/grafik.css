@@ -1,0 +1,16 @@
+.grafik-bulan > p { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.grafik-bulan > p span { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 99px; background: #fdf4f7; font-size: 0.8rem; font-weight: 600; }
+.grafik-bulan > p span::before { content: ''; width: 10px; height: 10px; border-radius: 4px; background: #a92d63; }
+.grafik-bulan > p span.keluar::before { background: #f0a91e; }
+.grafik-bulan .bidang { display: flex; gap: 12px; }
+.grafik-bulan .sumbu { display: flex; flex-direction: column; justify-content: space-between; height: 200px; color: #8a7580; font-size: 0.72rem; text-align: right; white-space: nowrap; }
+.grafik-bulan .sumbu span { height: 0; line-height: 0; }
+.grafik-bulan .kolom { display: flex; flex: 1; gap: 8px; min-width: 0; }
+.grafik-bulan .kolom > div { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.grafik-bulan .pasang { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: 100%; height: 200px; margin-bottom: 8px; border-bottom: 1px solid #f0d6e0; background: repeating-linear-gradient(to bottom, #f6e6ec 0 1px, transparent 1px 50px); }
+.grafik-bulan i { width: 34%; max-width: 28px; border-radius: 10px 10px 0 0; }
+.grafik-bulan i.masuk { background: linear-gradient(#d6407c, #7a1d4b); }
+.grafik-bulan i.keluar { background: linear-gradient(#ffd76a, #f0a91e); }
+.grafik-bulan small { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.grafik-bulan small.masuk { color: #8e1d52; }
+.grafik-bulan small.keluar { color: #a96f00; }
