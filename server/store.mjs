@@ -1,5 +1,6 @@
 import { readFile, writeFile, rename, mkdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
+import { AppError } from './rules.mjs';
 
 const dir = () => process.env.DATA_DIR || path.join(process.cwd(), 'private');
 const empty = () => ({ users: [], events: [], regs: [], ledger: [], settings: { payInfo: '', qris: '' } });
@@ -9,7 +10,7 @@ const online = () => {
   const url = process.env.SUPABASE_URL?.replace(/\/+$/, '');
   const key = process.env.SUPABASE_SECRET_KEY;
   if (url && key) return { url, key };
-  if (process.env.VERCEL) throw new Error('SUPABASE_URL dan SUPABASE_SECRET_KEY belum diisi');
+  if (process.env.VERCEL) throw new AppError('SUPABASE_URL dan SUPABASE_SECRET_KEY belum diisi di Vercel', 503);
   return null;
 };
 
