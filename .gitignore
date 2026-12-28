@@ -4,6 +4,5 @@ node_modules/
 !.env.example
 private/*
 !private/.gitkeep
-!private/contoh.json
 *.tsbuildinfo
 .github/modernize/.runtime/
