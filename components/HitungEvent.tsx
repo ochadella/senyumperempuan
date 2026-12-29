@@ -16,7 +16,8 @@ export default function HitungEvent({ data, act }: { data: Data; act: Act }) {
   const [isi, setIsi] = useState(kosong);
   const tersimpan = data.hitung || {};
   const daftar = Object.entries(tersimpan).sort((a, b) => b[1].tanggal.localeCompare(a[1].tanggal));
-  const profit = Number(isi.htm) + Number(isi.ss) - Number(isi.implementasi);
+  const profit = Number(isi.htm) - Number(isi.implementasi);
+  const masukSaldo = profit + Number(isi.ss);
   const saldo = daftar.reduce((n, [, h]) => n + h.htm + h.ss - h.implementasi, 0);
   const tiket = data.finance!.byEvent.find((r) => r.key === eventId)?.ticket || 0;
   const pilih = (id: string) => {
@@ -56,9 +57,10 @@ export default function HitungEvent({ data, act }: { data: Data; act: Act }) {
         </div>
         {!!tiket && <small>Tiket yang sudah diverifikasi di web: {rupiah(tiket)}</small>}
         <div className="hitung-hasil">
-          <span>Profit</span>
+          <span>Profit (HTM dikurangi implementasi)</span>
           <b>{rupiah(profit)}</b>
         </div>
+        <small>Masuk saldo (profit ditambah uang SS): {rupiah(masukSaldo)}</small>
         <button>Simpan</button>
       </form>
 
@@ -78,6 +80,7 @@ export default function HitungEvent({ data, act }: { data: Data; act: Act }) {
                   <th>SS</th>
                   <th>Implementasi</th>
                   <th>Profit</th>
+                  <th>Saldo</th>
                   <th></th>
                 </tr>
               </thead>
@@ -93,8 +96,9 @@ export default function HitungEvent({ data, act }: { data: Data; act: Act }) {
                     <td>{rupiah(h.ss)}</td>
                     <td>{rupiah(h.implementasi)}</td>
                     <td>
-                      <b>{rupiah(h.htm + h.ss - h.implementasi)}</b>
+                      <b>{rupiah(h.htm - h.implementasi)}</b>
                     </td>
+                    <td>{rupiah(h.htm + h.ss - h.implementasi)}</td>
                     <td>
                       <button type="button" className="ghost" onClick={async () => (await konfirmasi(`Hapus hitungan "${h.judul}"?`)) && act('hitung', { eventId: id, hapus: true })}>
                         Hapus

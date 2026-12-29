@@ -360,7 +360,7 @@ export async function handle(req, parts) {
       const donasi = num(body.donasi, 'Donasi');
       const usia = num(body.usia, 'Usia');
       if (usia < 5 || usia > 100) fail('Usia tidak valid');
-      if (!harga && /kajian/i.test(event.kategori || event.title) && donasi < 5000) fail('Donasi minimal Rp5.000');
+      if (!harga && donasi < 5000) fail('Donasi minimal Rp5.000');
       const proof = harga + donasi > 0 ? await saveImage(body.proof) : '';
       const pernah = body.pernah === 'Sudah' ? 'Sudah' : 'Belum';
       try {

@@ -63,7 +63,7 @@ function Register({ event, data, act, rejected }: { event: Event; data: Data; ac
   const [donasi, setDonasi] = useState('');
   const total = (event.paket?.find((p) => p.nama === paket)?.harga ?? event.price) + Number(donasi || 0);
   const paid = total > 0;
-  const wajib = !event.price && /kajian/i.test(event.kategori || event.title);
+  const wajib = !event.price;
   if (event.closed) return <p className="badge">{event.closed}</p>;
   return (
     <form
