@@ -18,6 +18,7 @@ export type Event = {
   waLink?: string;
   docLink?: string;
   materialLink?: string;
+  fotos?: string[];
   filled: number;
   maps?: string;
   donasi?: number;

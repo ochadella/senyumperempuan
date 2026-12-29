@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import '../app/beranda.css';
 
-const FOTO = [3, 2, 1].map((n) => `/foto/d${n}.jpg`);
+const FOTO = ['10', '01', '05'].map((n) => `/foto/galeri/${n}.jpg`);
 
 export default function Panggung({ go }: { go: (p: string) => void }) {
   const [aktif, setAktif] = useState(0);

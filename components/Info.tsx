@@ -131,8 +131,8 @@ export function Past({ data, go }: { data: Data; go: (p: string) => void }) {
         Galeri <i>kegiatan</i>
       </h2>
       <div className="galeri">
-        {[1, 2, 3].map((n) => (
-          <img key={n} src={`/foto/d${n}.jpg`} alt="Kegiatan Senyum Perempuan" />
+        {[...[1, 2, 3].map((n) => `d${n}`), ...Array.from({ length: 14 }, (_, i) => `galeri/${String(i + 1).padStart(2, '0')}`)].map((n) => (
+          <img key={n} src={`/foto/${n}.jpg`} loading="lazy" alt="Kegiatan Senyum Perempuan" />
         ))}
         {data.events
           .filter((e) => e.photo && !e.title.startsWith('[Contoh]'))

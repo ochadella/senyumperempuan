@@ -2,7 +2,8 @@
 import KartuBayar from './KartuBayar';
 import { baca } from './bank';
 import { FormEvent, useState } from 'react';
-import { Act, Data, Event, Reg, Ticket, compress, rupiah, tanggal, statusLabel, values, photoOf } from './shared';
+import { Act, Data, Event, Reg, Ticket, compress, rupiah, tanggal, statusLabel, values } from './shared';
+import FotoGeser from './FotoGeser';
 import { Rose } from './Decor';
 import Panggung from './Panggung';
 import { Kenalan } from './Info';
@@ -62,6 +63,7 @@ function Register({ event, data, act, rejected }: { event: Event; data: Data; ac
   const [donasi, setDonasi] = useState('');
   const total = (event.paket?.find((p) => p.nama === paket)?.harga ?? event.price) + Number(donasi || 0);
   const paid = total > 0;
+  const wajib = !event.price && /kajian/i.test(event.kategori || event.title);
   if (event.closed) return <p className="badge">{event.closed}</p>;
   return (
     <form
@@ -130,8 +132,9 @@ function Register({ event, data, act, rejected }: { event: Event; data: Data; ac
         </select>
       </label>
       <label>
-        Mau sekalian donasi? (boleh kosong)
-        <input name="donasi" type="number" min="0" placeholder="Nominal donasi" value={donasi} onChange={(e) => setDonasi(e.target.value)} />
+        {wajib ? 'Donasi (minimal Rp5.000)' : 'Mau sekalian donasi?'}
+        <small className="muted">Untuk pemberdayaan perempuan &amp; anak di luar pulau</small>
+        <input name="donasi" type="number" min={wajib ? 5000 : 0} required={wajib} placeholder="Nominal donasi" value={donasi} onChange={(e) => setDonasi(e.target.value)} />
       </label>
       {rejected && <p className="error">Bukti sebelumnya ditolak. Silakan upload ulang.</p>}
       {paid && (
@@ -229,7 +232,7 @@ export function Events({
             <button className="close" aria-label="Tutup" onClick={() => setOpen('')}>
               ×
             </button>
-            <img className="modal-foto" src={photoOf(event)} alt="" />
+            <FotoGeser event={event} key={event.id} />
             <div className="modal-isi">
               <div className="modal-baca">
                 <span className="badge">

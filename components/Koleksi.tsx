@@ -26,7 +26,7 @@ export default function Koleksi({ data, go, list }: { data: Data; go: (p: string
                 <span>{peserta ? 'Belum ikut' : 'Selesai'}</span>
               ) : (
                 <div>
-                  {([['Sertifikat', e.materialLink], ['Dokumentasi', e.docLink]] as const).map(([nama, link]) =>
+                  {([['Sertifikat', e.materialLink], ['Dokumentasi', e.docLink]] as const).filter(([nama, link]) => link || nama !== 'Sertifikat').map(([nama, link]) =>
                     link ? (
                       <a key={nama} href={link} target="_blank" rel="noreferrer">{nama}</a>
                     ) : (

@@ -25,14 +25,14 @@ import EksporKeuangan from './EksporKeuangan';
 import DaftarEvent from './DaftarEvent';
 
 function EventForm({ event, act, done }: { event?: Event; act: Act; done: () => void }) {
-  const [photo, setPhoto] = useState('');
+  const [fotos, setFotos] = useState<string[]>([]);
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const { file, ...fields } = values(form);
-    if (await act('event', { ...fields, id: event?.id, photo })) {
+    if (await act('event', { ...fields, id: event?.id, fotos })) {
       form.reset();
-      setPhoto('');
+      setFotos([]);
       done();
     }
   };
@@ -107,24 +107,30 @@ function EventForm({ event, act, done }: { event?: Event; act: Act; done: () => 
         <input name="docLink" type="url" defaultValue={event?.docLink} />
       </label>
       <label>
-        Link sertifikat (isi setelah event selesai)
+        Link sertifikat (kosongkan kalau tanpa sertifikat)
         <input name="materialLink" type="url" defaultValue={event?.materialLink} />
       </label>
       <label className="wide">
-        Foto event (JPG/PNG)
+        Foto event (bisa pilih sampai 6, foto pertama jadi sampul)
         <input
           name="file"
+          multiple
           type="file"
           accept="image/jpeg,image/png"
           onChange={async (e) => {
-            const f = e.target.files?.[0];
-            setPhoto('');
-            if (f)
-              try {
-                setPhoto(await compress(f));
-              } catch (x) {
-                alert((x as Error).message);
-              }
+            const pilih = [...(e.target.files || [])];
+            setFotos([]);
+            if (pilih.length > 6) {
+              e.target.value = '';
+              return alert('Maksimal 6 foto');
+            }
+            try {
+              const hasil: string[] = [];
+              for (const f of pilih) hasil.push(await compress(f, 1100));
+              setFotos(hasil);
+            } catch (x) {
+              alert((x as Error).message);
+            }
           }}
         />
       </label>

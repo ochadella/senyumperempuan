@@ -9,7 +9,6 @@ const keadaan = (r: Reg, e?: Event) => {
   if (!e) return 'Dibatalkan';
   if (r.status !== 'confirmed') return statusLabel[r.status];
   if (!r.attendedAt) return 'Lihat tiket';
-  if (!e.materialLink) return '🔒 Menunggu sertifikat';
   if (!e.docLink) return '🔒 Menunggu dokumentasi';
   return 'Rangkai buket';
 };
@@ -75,7 +74,7 @@ export function Tickets({ data, act }: { data: Data; act: Act }) {
         <div key={r.id}>
           <div className="row tombol-kenangan">
             {e.materialLink && <button onClick={print}>Unduh sertifikat (PDF)</button>}
-            {([['Sertifikat', e.materialLink], ['Dokumentasi', e.docLink]] as const).map(([nama, link]) =>
+            {([['Sertifikat', e.materialLink], ['Dokumentasi', e.docLink]] as const).filter(([nama, link]) => link || nama !== 'Sertifikat').map(([nama, link]) =>
               link ? (
                 <a key={nama} className="btn ghost" href={link} target="_blank" rel="noreferrer">{nama}</a>
               ) : (
@@ -97,7 +96,7 @@ export function Tickets({ data, act }: { data: Data; act: Act }) {
               </p>
             </div>
           )}
-          {e.materialLink && e.docLink ? (
+          {e.docLink ? (
             <Rangkai reg={r} judul={e.title} act={act} />
           ) : (
             <div className="tutup-kios">
@@ -109,7 +108,7 @@ export function Tickets({ data, act }: { data: Data; act: Act }) {
                 </div>
                 <ul>
                   <li className="sudah">✓ Kamu hadir</li>
-                  <li className={e.materialLink ? 'sudah' : ''}>{e.materialLink ? '✓' : '⏳'} Sertifikat</li>
+                  {e.materialLink && <li className="sudah">✓ Sertifikat</li>}
                   <li className={e.docLink ? 'sudah' : ''}>{e.docLink ? '✓' : '⏳'} Dokumentasi</li>
                 </ul>
               </div>

@@ -1,0 +1,59 @@
+.geser {
+  position: relative;
+  background: #fdeaf2;
+}
+.geser-rel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+html body .geser-rel img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+html body .modal .geser button.geser-panah {
+  position: absolute !important;
+  top: calc(50% - 21px) !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #fffffff0 !important;
+  color: #7a1f47 !important;
+  font-size: 26px !important;
+  line-height: 1 !important;
+  box-shadow: 0 6px 18px #5b123333 !important;
+}
+html body .modal .geser button.geser-panah.kiri {
+  left: 16px !important;
+}
+html body .modal .geser button.geser-panah.kanan {
+  right: 16px !important;
+}
+.geser-hitung {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: #5b1233cc;
+  color: #fff;
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  html body .geser-rel img {
+    height: 300px;
+  }
+}
+html body input[name='donasi'] {
+  display: block;
+}
+html body label:has(> input[name='donasi']) small {
+  display: block;
+}

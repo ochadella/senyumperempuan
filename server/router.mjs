@@ -81,7 +81,7 @@ const gmailValid = (v) => {
 function snapshot(state, user) {
   const admin = user?.role === 'admin';
   const mine = user ? state.regs.filter((r) => r.userId === user.id) : [];
-  const events = state.events.filter((e) => admin || e.status !== 'canceled').map((e) => {
+  const events = state.events.filter((e) => !e.dihapus && (admin || e.status !== 'canceled')).map((e) => {
     const reg = mine.find((r) => r.eventId === e.id);
     const { waLink, docLink, materialLink, ...open } = e;
     return {
@@ -174,7 +174,8 @@ export async function handle(req, parts) {
       if (route === 'data') return json(snapshot(state, user));
       if (parts[0] === 'img') {
         const event = state.events.find((e) => e.id === parts[1]);
-        return event?.photo ? await image(event.photo) : fail('Tidak ada foto', 404);
+        const nama = event && [event.photo, ...(event.fotos || [])][Number(new URL(req.url).searchParams.get('n')) || 0];
+        return nama ? await image(nama) : fail('Tidak ada foto', 404);
       }
       if (parts[0] === 'foto') {
         const nama = needUser()[parts[1] === 'sampul' ? 'sampul' : 'foto'];
@@ -354,11 +355,12 @@ export async function handle(req, parts) {
       if (user.role === 'admin') fail('Admin tidak bisa mendaftar event');
       if (!user.address || !user.phone) fail('Lengkapi alamat dan No. HP di menu Profil dulu');
       if (user.perluGmail) fail('Isi Gmail di menu Profil dulu');
-      const event = state.events.find((e) => e.id === body.eventId) || fail('Event tidak ditemukan', 404);
+      const event = state.events.find((e) => e.id === body.eventId && !e.dihapus) || fail('Event tidak ditemukan', 404);
       const harga = event.paket?.find((p) => p.nama === body.paket)?.harga ?? event.price;
       const donasi = num(body.donasi, 'Donasi');
       const usia = num(body.usia, 'Usia');
       if (usia < 5 || usia > 100) fail('Usia tidak valid');
+      if (!harga && /kajian/i.test(event.kategori || event.title) && donasi < 5000) fail('Donasi minimal Rp5.000');
       const proof = harga + donasi > 0 ? await saveImage(body.proof) : '';
       const pernah = body.pernah === 'Sudah' ? 'Sudah' : 'Belum';
       try {
@@ -380,7 +382,7 @@ export async function handle(req, parts) {
         r.feedback = text(body.feedback, 'Saran', 1000, false);
         r.anonymous = body.anonymous === 'on';
         const ev = s.events.find((e) => e.id === r.eventId);
-        if (!ev?.docLink || !ev?.materialLink) fail('Sertifikat dan dokumentasi belum keluar');
+        if (!ev?.docLink) fail('Dokumentasi belum keluar');
         const angka = (n, a, z) => Math.min(z, Math.max(a, Number(n) || 0));
         r.buket = (Array.isArray(body.buket) ? body.buket : []).slice(0, 15).filter((b) => /^[a-z-]{3,20}$/.test(b?.id)).map((b, i) => ({
           kunci: i + 1, id: b.id, x: angka(b.x, 0, 100), y: angka(b.y, 0, 100), putar: angka(b.putar, -360, 360), besar: angka(b.besar, 0.6, 1.5),
@@ -423,7 +425,9 @@ export async function handle(req, parts) {
     }
 
     if (route === 'event') {
-      const photo = body.photo ? await saveImage(body.photo) : '';
+      const fotos = [];
+      for (const f of (Array.isArray(body.fotos) ? body.fotos : []).slice(0, 6)) fotos.push(await saveImage(f));
+      let lama = [];
       await store.update((s) => {
         const eventDate = date(body.date, 'Tanggal');
         const paket = daftar(body.paket, 'Paket tiket').map(([nama, harga]) => ({ nama, harga }));
@@ -439,15 +443,24 @@ export async function handle(req, parts) {
           deadline: body.deadline ? date(body.deadline, 'Batas daftar') : price > 0 ? addDays(eventDate, -3) : eventDate,
           waLink: url(body.waLink, 'Link WA'), docLink: url(body.docLink, 'Link dokumentasi'), materialLink: url(body.materialLink, 'Link sertifikat'),
         };
-        if (photo) data.photo = photo;
+        if (fotos.length) [data.photo, ...data.fotos] = fotos;
         if (data.deadline > eventDate) fail('Batas daftar tidak boleh setelah tanggal event');
-        if (body.id) Object.assign(s.events.find((e) => e.id === body.id) || fail('Event tidak ditemukan', 404), data);
-        else s.events.push({ id: randomUUID(), ...data });
+        if (body.id) {
+          const e = s.events.find((x) => x.id === body.id) || fail('Event tidak ditemukan', 404);
+          lama = fotos.length ? [e.photo, ...(e.fotos || [])].filter(Boolean) : [];
+          Object.assign(e, data);
+        } else s.events.push({ id: randomUUID(), ...data });
       });
+      for (const nama of lama) await store.removeFile(nama);
     } else if (route === 'event/cancel') {
       await store.update((s) => {
         const e = s.events.find((x) => x.id === body.id) || fail('Event tidak ditemukan', 404);
-        if (s.regs.some((r) => r.eventId === e.id)) e.status = 'canceled'; // data pendaftar tetap disimpan
+        e.status = 'canceled';
+      });
+    } else if (route === 'event/delete') {
+      await store.update((s) => {
+        const e = s.events.find((x) => x.id === body.id) || fail('Event tidak ditemukan', 404);
+        if (s.regs.some((r) => r.eventId === e.id)) Object.assign(e, { status: 'canceled', dihapus: true }); // data pendaftar tetap disimpan
         else s.events.splice(s.events.indexOf(e), 1);
       });
     } else if (route === 'review') {

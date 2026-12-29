@@ -32,6 +32,7 @@ export default function DaftarEvent({
     form.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const batalkan = async (e: Event) => (await konfirmasi(`Batalkan "${e.title}"?`)) && act('event/cancel', { id: e.id });
+  const hapus = async (e: Event) => (await konfirmasi(`Hapus "${e.title}" dari daftar event?`)) && act('event/delete', { id: e.id });
 
   const semuaBulan = [...new Set(data.events.map((e) => e.date.slice(0, 7)))].sort().reverse();
   const tampil = data.events
@@ -58,6 +59,9 @@ export default function DaftarEvent({
             <button onClick={() => buka(e)}>Edit</button>
             <button className="ghost" onClick={() => batalkan(e)}>
               Batalkan
+            </button>
+            <button className="ghost" onClick={() => hapus(e)}>
+              Hapus
             </button>
           </>
         )}
@@ -117,6 +121,7 @@ export default function DaftarEvent({
                     <div className="aksi">
                       <button onClick={() => buka(e)}>Edit</button>
                       {e.status !== 'canceled' && <button onClick={() => batalkan(e)}>Batalkan</button>}
+                      <button onClick={() => hapus(e)}>Hapus</button>
                     </div>
                   </article>
                 ))}
