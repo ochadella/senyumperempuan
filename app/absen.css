@@ -25,3 +25,5 @@ html body .admin .pindai-isi > div > button { order: 2; margin: 0; background: #
 .antrean time { color: #8a7580; }
 html body .antrean .absen { padding: 4px 14px; border-radius: 99px; background: #1f9d63; color: #fff; font-weight: 700; font-size: 0.82rem; }
 @media (max-width: 760px) { .pindai-panel { flex-direction: column; gap: 18px; } }
+html body .admin .pindai-isi input[name='code'] { background: #fff !important; color: #2d1f27 !important; -webkit-text-fill-color: #2d1f27; caret-color: #74234a; }
+html body .admin .pindai-isi input[name='code']::placeholder { color: #9a7f8a; -webkit-text-fill-color: #9a7f8a; }

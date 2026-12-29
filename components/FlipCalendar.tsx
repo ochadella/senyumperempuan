@@ -171,6 +171,18 @@ export default function FlipCalendar({ events, open }: { events: Event[]; open: 
           )}
         </div>
       </div>
+      {month >= 0 && bulanIni.length > 0 && (
+        <ul className="meja-catatan">
+          {bulanIni.map((e) => (
+            <li key={e.id}>
+              <button type="button" onClick={(ev) => pick(e.date, ev)}>
+                <b>{Number(e.date.slice(8))}</b>
+                {e.title}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="meja-petunjuk">
         {month < 0 ? 'Ketuk kalender untuk membuka' : 'Ketuk kertas untuk bulan berikutnya, ketuk spiral untuk kembali'}
       </p>

@@ -4,13 +4,23 @@ import '../app/bayar.css';
 
 export default function Harga({ awal }: { awal: number }) {
   const [bayar, setBayar] = useState(awal > 0);
+  const [paket, setPaket] = useState(false);
   const kotak = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const form = kotak.current?.closest('form');
-    const ulang = () => setBayar(awal > 0);
+    const cek = () => setPaket(!!form?.querySelector<HTMLTextAreaElement>('textarea[name="paket"]')?.value.trim());
+    const ulang = () => {
+      setBayar(awal > 0);
+      setTimeout(cek);
+    };
+    cek();
+    form?.addEventListener('input', cek);
     form?.addEventListener('reset', ulang);
-    return () => form?.removeEventListener('reset', ulang);
+    return () => {
+      form?.removeEventListener('input', cek);
+      form?.removeEventListener('reset', ulang);
+    };
   }, [awal]);
 
   return (
@@ -22,13 +32,15 @@ export default function Harga({ awal }: { awal: number }) {
           {v ? 'Berbayar' : 'Gratis'}
         </label>
       ))}
-      {bayar ? (
+      {bayar && !paket ? (
         <input name="price" type="number" min="1" defaultValue={awal || ''} placeholder="Harga tiket (Rp)" required />
       ) : (
         <input name="price" type="hidden" value="0" />
       )}
       <small>
-        {bayar
+        {paket
+          ? 'Harga ikut paket tiket di atas. Peserta wajib upload bukti transfer.'
+          : bayar
           ? 'Peserta melihat rekening + QRIS dan wajib upload bukti transfer.'
           : 'Peserta langsung terdaftar, tanpa rekening dan QRIS.'}
       </small>

@@ -398,3 +398,7 @@ html body .intip img {
   font-style: normal;
   font-weight: 700;
 }
+
+body .meja-catatan { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 10px 12px; padding: 0; list-style: none; }
+body .meja-catatan button { display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 16px 6px 6px; border: 0; border-radius: 99px; background: #fff !important; color: #6d1a3f !important; font-size: 0.85rem; font-weight: 600; text-align: left; box-shadow: 0 6px 16px #7a1f4a26; }
+body .meja-catatan b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(160deg, #ff77a8, #d61f66); color: #fff; }

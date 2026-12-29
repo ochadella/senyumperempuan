@@ -2,13 +2,14 @@
 import Pilih from './Pilih';
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
+import { konfirmasi } from './konfirmasi';
 import { Act, Data, Reg, rupiah, tanggal } from './shared';
 import '../app/bayar.css';
 import '../app/uang.css';
 
 type Baris = Reg & { createdAt: string; verifiedAt?: string };
 
-export default function Verifikasi({ data }: { data: Data; act: Act }) {
+export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
   const regs = data.regs! as Baris[];
   const [eventId, setEvent] = useState(
     data.events.find((e) => regs.some((r) => r.eventId === e.id && r.status === 'confirmed'))?.id ||
@@ -20,7 +21,7 @@ export default function Verifikasi({ data }: { data: Data; act: Act }) {
   const event = data.events.find((e) => e.id === eventId);
   const semua = regs.filter((r) => r.eventId === eventId);
   const list = semua.filter((r) => r.status === 'confirmed');
-  const antre = semua.filter((r) => r.status === 'pending').length;
+  const antre = semua.filter((r) => r.status === 'pending' || r.donasiMenunggu).length;
   const pilih = list.find((r) => r.id === buka);
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export default function Verifikasi({ data }: { data: Data; act: Act }) {
           <div className="um-lajur">
             <i style={{ width: `${cek}%` }} />
           </div>
-          <small>{antre ? 'Cek di menu Pendaftar & bayar' : 'Semua bukti sudah dicek'}</small>
+          <small>{antre ? 'Cek di tabel bawah atau Pendaftar & bayar' : 'Semua bukti sudah dicek'}</small>
         </article>
         <article>
           <div className="um-atas">
@@ -161,7 +162,7 @@ export default function Verifikasi({ data }: { data: Data; act: Act }) {
         <h3>
           {event.title} <small>{tanggal(event.date)} · {list.length} terkonfirmasi</small>
         </h3>
-        {antre > 0 && <p>{antre} bukti masih menunggu dicek di menu Pendaftar &amp; bayar.</p>}
+        {antre > 0 && <p>{antre} bukti masih menunggu dicek.</p>}
         <div className="geser">
           <table>
             <thead>
@@ -180,12 +181,31 @@ export default function Verifikasi({ data }: { data: Data; act: Act }) {
                     <b>{r.user?.name}</b>
                     <small>{r.code}</small>
                   </td>
-                  <td>{r.amount ? rupiah(r.amount) : 'Gratis'}</td>
+                  <td>
+                    {r.donasiMenunggu ? (
+                      <>
+                        {rupiah(r.donasiMenunggu)}
+                        <small>Donasi belum dicek</small>
+                      </>
+                    ) : r.amount ? (
+                      rupiah(r.amount)
+                    ) : (
+                      'Gratis'
+                    )}
+                  </td>
                   <td>
                     {r.hasProof ? <img src={`/api/proof/${r.id}`} alt="Bukti transfer" loading="lazy" /> : ''}
                   </td>
                   <td>{r.verifiedAt ? new Date(r.verifiedAt).toLocaleDateString('id-ID') : ''}</td>
                   <td>
+                    {!!r.donasiMenunggu && (
+                      <button
+                        className="cek"
+                        onClick={async () => (await konfirmasi(`Donasi ${rupiah(r.donasiMenunggu!)} dari ${r.user?.name} sudah masuk?`)) && act('donasi', { regId: r.id, terima: true })}
+                      >
+                        Sudah masuk
+                      </button>
+                    )}{' '}
                     <button className="cek" onClick={() => setBuka(r.id)}>
                       Lihat
                     </button>
