@@ -104,7 +104,7 @@ function snapshot(state, user) {
     })),
     ...(admin ? {
       regs: state.regs.map(({ proof, rating, feedback, anonymous, ...r }) => ({ ...r, hasProof: !!proof, user: publicUser(state.users.find((u) => u.id === r.userId) || {}) })),
-      users: state.users.map(publicUser), pesan: state.settings.pesanIngat || '', ledger: state.ledger, finance: finance(state), joins: state.joins || [],
+      users: state.users.map(publicUser), pesan: state.settings.pesanIngat || '', ledger: state.ledger, hitung: state.hitung || {}, finance: finance(state), joins: state.joins || [],
       reviews: state.regs.filter((r) => r.rating).map((r) => ({ eventId: r.eventId, rating: r.rating, feedback: r.feedback, name: r.anonymous ? 'Anonim' : state.users.find((u) => u.id === r.userId)?.name || '' }))
         // yang ada sarannya tampil dulu
         .sort((a, b) => Number(!!b.feedback) - Number(!!a.feedback)),
@@ -438,7 +438,7 @@ export async function handle(req, parts) {
           time: text(body.time, 'Jam', 30, false), place: text(body.place, 'Tempat', 200, false),
           description: text(body.description, 'Deskripsi', 2000, false),
           status: ['soon', 'open', 'closed', 'canceled'].includes(body.status) ? body.status : 'soon',
-          quota: grup.length ? grup.reduce((n, g) => n + g.kuota, 0) : num(body.quota, 'Kuota'), price, paket, grup, maps: url(body.maps, 'Link Google Maps'), donasi: num(body.donasi, 'Donasi dalam tiket'),
+          quota: grup.length ? grup.reduce((n, g) => n + g.kuota, 0) : num(body.quota, 'Kuota'), price, paket, grup, maps: url(body.maps, 'Link Google Maps'), donasi: 0,
           // Berbayar: default tutup H-3 supaya ada waktu verifikasi sebelum H-2.
           deadline: body.deadline ? date(body.deadline, 'Batas daftar') : price > 0 ? addDays(eventDate, -3) : eventDate,
           waLink: url(body.waLink, 'Link WA'), docLink: url(body.docLink, 'Link dokumentasi'), materialLink: url(body.materialLink, 'Link sertifikat'),
@@ -478,6 +478,14 @@ export async function handle(req, parts) {
         const amount = num(body.amount, 'Nominal');
         if (!amount) fail('Nominal wajib diisi');
         s.ledger.push({ id: randomUUID(), type: body.type, amount, eventId: text(body.eventId, 'Event', 50, false), note: text(body.note, 'Keterangan', 200), date: body.date ? date(body.date, 'Tanggal') : today() });
+      });
+    } else if (route === 'hitung') {
+      await store.update((s) => {
+        s.hitung ||= {};
+        const id = text(body.eventId, 'Event', 50);
+        if (body.hapus) return void delete s.hitung[id];
+        const e = s.events.find((x) => x.id === id) || fail('Event tidak ditemukan', 404);
+        s.hitung[id] = { judul: e.title, tanggal: e.date, htm: num(body.htm, 'Uang HTM'), ss: num(body.ss, 'Uang SS'), implementasi: num(body.implementasi, 'Implementasi') };
       });
     } else if (route === 'ledger/delete') {
       await store.update((s) => { s.ledger = s.ledger.filter((x) => x.id !== body.id); });

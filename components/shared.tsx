@@ -81,6 +81,7 @@ export type Data = {
   joins?: { id: string; name: string; phone: string; role: string; note: string; date: string }[];
   ledger?: { id: string; type: string; amount: number; eventId: string; note: string; date: string }[];
   finance?: { total: Sum; byEvent: Sum[]; byMonth: Sum[] };
+  hitung?: Record<string, { judul: string; tanggal: string; htm: number; ss: number; implementasi: number }>;
 };
 export type Act = (path: string, body?: object) => Promise<any>;
 

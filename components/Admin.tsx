@@ -22,6 +22,7 @@ import Bukti from './Bukti';
 import { Customer, TimAdmin } from './Akun';
 import ProfilAdmin from './ProfilAdmin';
 import EksporKeuangan from './EksporKeuangan';
+import HitungEvent from './HitungEvent';
 import DaftarEvent from './DaftarEvent';
 
 function EventForm({ event, act, done }: { event?: Event; act: Act; done: () => void }) {
@@ -75,10 +76,6 @@ function EventForm({ event, act, done }: { event?: Event; act: Act; done: () => 
       <label className="wide">
         Kuota per kelompok (boleh kosong, kalau diisi kuota total dihitung otomatis)
         <textarea name="grup" defaultValue={event?.grup?.map((g) => g.nama + ' = ' + g.kuota).join('\n')} placeholder={'Senyum Perempuan = 10\nNA Wonokromo = 40'} />
-      </label>
-      <label>
-        Donasi di dalam harga tiket (Rp)
-        <input name="donasi" type="number" min="0" defaultValue={event?.donasi ?? 0} />
       </label>
       <label>
         Status
@@ -527,6 +524,7 @@ export default function Admin({ data, act, go }: { data: Data; act: Act; go: (p:
         {tab === 'Tim admin' && <TimAdmin data={data} act={act} />}
         {tab === 'Profil' && <ProfilAdmin data={data} act={act} />}
         {tab === 'Keuangan' && <EksporKeuangan data={data} />}
+        {tab === 'Keuangan' && <HitungEvent data={data} act={act} />}
         {tab === 'Keuangan' && (
           <>
             <div className="card">

@@ -48,7 +48,7 @@ export function register(state, { eventId, userId, proof, id, code, paket, grup,
   const reg = {
     id: old?.id || id, code: old?.code || code, eventId, userId,
     status: harga > 0 ? 'pending' : 'confirmed',
-    paket: pilihan?.nama || '', grup: kelompok?.nama || '', kursi, amount: harga > 0 ? harga + donasi : 0, donasi: harga > 0 ? Math.min(event.donasi || 0, harga) + donasi : 0, donasiMenunggu: harga > 0 ? 0 : donasi, proof: proof || '', createdAt: now.toISOString(),
+    paket: pilihan?.nama || '', grup: kelompok?.nama || '', kursi, amount: harga > 0 ? harga + donasi : 0, donasi: harga > 0 ? donasi : 0, donasiMenunggu: harga > 0 ? 0 : donasi, proof: proof || '', createdAt: now.toISOString(),
     verifiedAt: '', attendedAt: '', rating: 0, feedback: '',
   };
   if (old) Object.assign(old, reg); else state.regs.push(reg);
