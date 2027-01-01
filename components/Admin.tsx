@@ -221,8 +221,8 @@ function Participants({ data, act }: { data: Data; act: Act }) {
                 <td>
                   <span className={`cap c-${r.status}`}>{statusLabel[r.status]}</span>
                   {r.attendedAt && <span className="cap c-hadir">Hadir</span>}
-                  {(r.usia || r.paket || r.grup || !!r.donasi) && (
-                    <small className="asal">{[r.usia && r.usia + ' th', r.paket, r.grup, !!r.donasi && 'donasi ' + rupiah(r.donasi!)].filter(Boolean).join(' · ')}</small>
+                  {(r.usia || r.paket || r.grup || !!r.donasi || !!r.donasiMenunggu || r.amount > 0) && (
+                    <small className="asal">{[r.usia && r.usia + ' th', r.paket, r.grup, r.amount - (r.donasi || 0) > 0 && 'HTM ' + rupiah(r.amount - (r.donasi || 0)), !!(r.donasi || r.donasiMenunggu) && 'donasi ' + rupiah(r.donasi || r.donasiMenunggu!)].filter(Boolean).join(' · ')}</small>
                   )}
                   {r.job && (
                     <small className="asal">

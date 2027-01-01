@@ -6,7 +6,7 @@ import '../app/grup.css';
 const grup = [
   { nama: 'Grup Kajian 1', isi: '±500 anggota', link: 'https://chat.whatsapp.com/JQXSQQNfLIyFtm4Vs9yDNn' },
   { nama: 'Grup Kajian 2', isi: '±300 anggota', link: 'https://chat.whatsapp.com/CT0lNmxbsqpF0Wcl7i8Fsh' },
-  { nama: 'Wellness', isi: 'Grup peminatan yoga', link: 'https://chat.whatsapp.com/BnrAlm09LcZCaH20EdjQFM' },
+  { nama: 'Wellness & Self-Care', isi: 'Grup peminatan yoga', link: 'https://chat.whatsapp.com/BnrAlm09LcZCaH20EdjQFM' },
 ];
 
 function Kartu({ nama, isi, link }: (typeof grup)[number]) {

@@ -50,3 +50,4 @@
 .um-sorot li b { color: #5b1233; }
 @media (max-width: 1250px) { .um-grafik { grid-template-columns: 1fr 1fr; } .um-grafik section:first-child { grid-column: 1 / -1; } }
 @media (max-width: 800px) { .um-grafik { grid-template-columns: minmax(0, 1fr); } }
+.verif .daftar .geser + .geser { margin-top: 16px; }

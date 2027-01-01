@@ -27,6 +27,9 @@ export default function Kaki({ nav, go }: { nav: string[][]; go: (p: string) => 
           <a href="https://www.threads.com/@senyumperempuan" target="_blank" rel="noreferrer">
             Threads @senyumperempuan
           </a>
+          <a href="https://www.tiktok.com/@senyumperempuan" target="_blank" rel="noreferrer">
+            TikTok @senyumperempuan
+          </a>
           <span>Blok J6 No.6, Jl. Florence, Kalisari, Surabaya</span>
         </div>
       </div>

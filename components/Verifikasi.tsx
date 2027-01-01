@@ -34,6 +34,25 @@ export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
   const total = list.reduce((a, r) => a + r.amount, 0);
   const target = event.quota * event.price;
   const donasi = list.reduce((a, r) => a + ((r as any).donasi || 0), 0);
+  const belum = semua.reduce((a, r) => a + (r.donasiMenunggu || 0), 0);
+  const sah = regs.filter((r) => r.status === 'confirmed' && r.amount > 0);
+  const jumlahkan = (isi: Baris[]) => {
+    const total = isi.reduce((a, r) => a + r.amount, 0);
+    const donasi = isi.reduce((a, r) => a + (r.donasi || 0), 0);
+    return { htm: total - donasi, donasi, total };
+  };
+  const semuaUang = jumlahkan(sah);
+  const perEvent = data.events
+    .map((e) => ({ id: e.id, nama: e.title, ...jumlahkan(sah.filter((r) => r.eventId === e.id)) }))
+    .filter((x) => x.total);
+  const bulanDari = (r: Baris) => new Date(r.verifiedAt || r.createdAt).toLocaleDateString('en-CA').slice(0, 7);
+  const perBulan = [...new Set(sah.map(bulanDari))]
+    .sort()
+    .map((b) => ({
+      id: b,
+      nama: new Date(b + '-15T12:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }),
+      ...jumlahkan(sah.filter((r) => bulanDari(r) === b)),
+    }));
   const kuota = event.quota ? Math.min(100, Math.round((list.length / event.quota) * 100)) : 0;
   const cek = list.length + antre ? Math.round((list.length / (list.length + antre)) * 100) : 0;
   const hari: Record<string, number> = {};
@@ -108,7 +127,7 @@ export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
           <div className="um-lajur dua">
             <i style={{ width: `${total ? Math.min(100, (donasi / total) * 100) : donasi ? 100 : 0}%` }} />
           </div>
-          <small>{total ? `${Math.round((donasi / total) * 100)}% dari uang masuk` : 'Belum ada uang masuk'}</small>
+          <small>{belum ? `${rupiah(belum)} belum dicek, pencet Sudah masuk` : total ? `${Math.round((donasi / total) * 100)}% dari uang masuk` : 'Belum ada uang masuk'}</small>
         </article>
       </div>
 
@@ -216,6 +235,47 @@ export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
           </table>
         </div>
         {!list.length && <p>Belum ada yang terkonfirmasi.</p>}
+      </div>
+
+      <div className="daftar">
+        <h3>
+          Semua uang masuk <small>seluruh event</small>
+        </h3>
+        <p>
+          HTM peserta <b>{rupiah(semuaUang.htm)}</b> · Donasi <b>{rupiah(semuaUang.donasi)}</b> · Total <b>{rupiah(semuaUang.total)}</b>
+        </p>
+        {[
+          ['Event', perEvent],
+          ['Bulan', perBulan],
+        ].map(([judul, baris]) => (
+          <div className="geser" key={judul as string}>
+            <table>
+              <thead>
+                <tr>
+                  <th>{judul as string}</th>
+                  <th>HTM peserta</th>
+                  <th>Donasi</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(baris as typeof perEvent).map((x) => (
+                  <tr key={x.id}>
+                    <td>
+                      <b>{x.nama}</b>
+                    </td>
+                    <td>{rupiah(x.htm)}</td>
+                    <td>{rupiah(x.donasi)}</td>
+                    <td>
+                      <b>{rupiah(x.total)}</b>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        {!sah.length && <p>Belum ada uang masuk.</p>}
       </div>
 
       {pilih && (
