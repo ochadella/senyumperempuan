@@ -4,6 +4,7 @@ const garis: Record<string, string> = {
   Verifikasi: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6',
   'Absensi QR': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 17v3h-3',
   Peserta: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 010 7M18 14c3 1 4 3 4 7',
+  Campaign: 'M3 11h4v9H3zM7 12l5-1 4 2-1 2-4-1M7 18l6 2 8-4-2-2-4 2M15 8s-4-2-4-4a2 2 0 014-1 2 2 0 014 1c0 2-4 4-4 4z',
   Keuangan: 'M3 7h18v13H3zM3 7l13-4v4M16 13h5',
   Pembayaran: 'M3 5h18v14H3zM3 10h18M7 15h4',
   Volunteer: 'M12 20S3 15 3 8.500a4.500 4.500 0 019-1 4.500 4.500 0 019 1C21 15 12 20 12 20z',

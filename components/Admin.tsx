@@ -12,6 +12,7 @@ import Bayar from './Bayar';
 import Sisi from './Sisi';
 import Pilih from './Pilih';
 import Volunteer from './Volunteer';
+import Campaign from './Campaign';
 import '../app/meriah.css';
 import EventCalendar from './EventCalendar';
 import { Act, Data, Event, Sum, compress, rupiah, tanggal, statusLabel, values, photoOf, kategoriAcara, kategoriDari } from './shared';
@@ -506,15 +507,16 @@ function Schedule({ data, act }: { data: Data; act: Act }) {
 export default function Admin({ data, act, go }: { data: Data; act: Act; go: (p: string) => void }) {
   const [tab, setTab] = useRiwayat('tab', 'Ringkasan');
   const pending = data.regs!.filter((r) => r.status === 'pending').length;
-  const badge: Record<string, number> = { Peserta: pending, Volunteer: data.joins!.length };
+  const badge: Record<string, number> = { Peserta: pending, Volunteer: data.joins!.length, Campaign: data.donasiMasuk!.filter((d) => d.status === 'menunggu').length };
   return (
     <div className="admin">
       <Sisi data={data} act={act} go={go} tab={tab} setTab={setTab} badge={badge} />
       <section>
-        {tab !== 'Ringkasan' && <h2>{({ Event: 'Buat event', Peserta: 'Pendaftar & bayar', 'Absensi QR': 'Scan QR', Kehadiran: 'Daftar hadir', Customer: 'Data peserta', Verifikasi: 'Uang masuk', Keuangan: 'Laporan', Pembayaran: 'Rekening & QRIS' } as Record<string, string>)[tab] || tab}</h2>}
+        {tab !== 'Ringkasan' && <h2>{({ Event: 'Buat event', Peserta: 'Pendaftar & bayar', 'Absensi QR': 'Scan QR', Kehadiran: 'Daftar hadir', Customer: 'Data peserta', Verifikasi: 'Uang masuk', Campaign: 'Campaign donasi', Keuangan: 'Laporan', Pembayaran: 'Rekening & QRIS' } as Record<string, string>)[tab] || tab}</h2>}
         {tab === 'Ringkasan' && <Bulanan data={data} go={setTab} />}
         {tab === 'Volunteer' && <Volunteer data={data} act={act} lihat={() => go('kolaborasi')} />}
         {tab === 'Event' && <Schedule data={data} act={act} />}
+        {tab === 'Campaign' && <Campaign data={data} act={act} />}
         {tab === 'Verifikasi' && <Verifikasi data={data} act={act} />}
         {tab === 'Absensi QR' && (data.events.length ? <Attendance data={data} act={act} /> : <p>Belum ada event.</p>)}
         {tab === 'Peserta' && (data.events.length ? <Participants data={data} act={act} /> : <p>Belum ada event.</p>)}

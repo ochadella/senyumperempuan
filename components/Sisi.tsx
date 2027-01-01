@@ -9,7 +9,7 @@ const kelompok = [
   { judul: '', isi: [['Ringkasan', 'Ringkasan']] },
   { judul: 'Acara', isi: [['Event', 'Buat event'], ['Peserta', 'Pendaftar & bayar'], ['Absensi QR', 'Scan QR'], ['Kehadiran', 'Daftar hadir']] },
   { judul: 'Orang', isi: [['Customer', 'Data peserta'], ['Pengingat', 'Pengingat'], ['Volunteer', 'Volunteer']] },
-  { judul: 'Uang', isi: [['Verifikasi', 'Uang masuk'], ['Keuangan', 'Laporan'], ['Pembayaran', 'Rekening & QRIS']] },
+  { judul: 'Uang', isi: [['Verifikasi', 'Uang masuk'], ['Campaign', 'Campaign donasi'], ['Keuangan', 'Laporan'], ['Pembayaran', 'Rekening & QRIS']] },
   { judul: 'Pengaturan', isi: [['Tim admin', 'Tim admin']] },
 ];
 

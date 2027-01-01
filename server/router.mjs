@@ -97,6 +97,7 @@ function snapshot(state, user) {
     myRegs: mine.map(({ proof, ...r }) => r),
     settings: { payInfo: state.settings.payInfo, hasQris: !!state.settings.qris },
     google: !!process.env.GOOGLE_CLIENT_ID,
+    campaigns: (state.campaigns || []).filter((c) => !c.dihapus && (admin || c.aktif)).map(({ foto, ...c }) => ({ ...c, hasFoto: !!foto, versi: foto ? foto.slice(0, 8) : '' })),
     testimoni: state.regs.filter((r) => r.tampil && r.rating && r.feedback).slice(-6).reverse().map((r) => ({
       rating: r.rating, feedback: r.feedback, buket: r.buket || [], pita: r.pita || '',
       name: r.anonymous ? 'Anonim' : state.users.find((u) => u.id === r.userId)?.name || 'Peserta',
@@ -105,6 +106,7 @@ function snapshot(state, user) {
     ...(admin ? {
       regs: state.regs.map(({ proof, rating, feedback, anonymous, ...r }) => ({ ...r, hasProof: !!proof, user: publicUser(state.users.find((u) => u.id === r.userId) || {}) })),
       users: state.users.map(publicUser), pesan: state.settings.pesanIngat || '', ledger: state.ledger, hitung: state.hitung || {}, finance: finance(state), joins: state.joins || [],
+      donasiMasuk: (state.donasiKampanye || []).map(({ proof, ...d }) => ({ ...d, judul: state.campaigns?.find((c) => c.id === d.campaignId)?.judul || '' })),
       reviews: state.regs.filter((r) => r.rating).map((r) => ({ eventId: r.eventId, rating: r.rating, feedback: r.feedback, name: r.anonymous ? 'Anonim' : state.users.find((u) => u.id === r.userId)?.name || '' }))
         // yang ada sarannya tampil dulu
         .sort((a, b) => Number(!!b.feedback) - Number(!!a.feedback)),
@@ -180,6 +182,15 @@ export async function handle(req, parts) {
       if (parts[0] === 'foto') {
         const nama = needUser()[parts[1] === 'sampul' ? 'sampul' : 'foto'];
         return nama ? await image(nama) : fail('Belum ada foto', 404);
+      }
+      if (parts[0] === 'kampanye') {
+        const c = (state.campaigns || []).find((x) => x.id === parts[1] && !x.dihapus);
+        return c?.foto ? await image(c.foto) : fail('Tidak ada foto', 404);
+      }
+      if (parts[0] === 'donasi-bukti') {
+        needAdmin();
+        const d = (state.donasiKampanye || []).find((x) => x.id === parts[1]);
+        return d?.proof ? await image(d.proof) : fail('Bukti tidak ada', 404);
       }
       if (route === 'qris') return state.settings.qris ? await image(state.settings.qris) : fail('Belum ada QRIS', 404);
       if (parts[0] === 'berkas') {
@@ -403,7 +414,69 @@ export async function handle(req, parts) {
       return json({ ok: true });
     }
 
+    if (route === 'kirim-donasi') {
+      const nama = text(body.nama, 'Nama', 60);
+      const jumlah = num(body.jumlah, 'Nominal');
+      if (jumlah < 1000) fail('Donasi minimal Rp1.000');
+      const periksa = (s) => {
+        if (!(s.campaigns || []).some((c) => c.id === body.campaignId && c.aktif && !c.dihapus)) fail('Campaign tidak ditemukan', 404);
+        if ((s.donasiKampanye || []).filter((d) => d.status === 'menunggu').length >= 300) fail('Sedang ramai, coba lagi nanti', 429);
+      };
+      periksa(state);
+      const proof = await saveImage(body.proof);
+      try {
+        await store.update((s) => {
+          periksa(s);
+          (s.donasiKampanye ||= []).push({ id: randomUUID(), campaignId: body.campaignId, nama, jumlah, proof, status: 'menunggu', createdAt: new Date().toISOString(), verifiedAt: '' });
+        });
+      } catch (e) {
+        await store.removeFile(proof);
+        throw e;
+      }
+      return json({ ok: true });
+    }
+
     needAdmin();
+
+    if (route === 'campaign') {
+      const foto = body.foto ? await saveImage(body.foto) : '';
+      let buang = '';
+      await store.update((s) => {
+        s.campaigns ||= [];
+        const data = { judul: text(body.judul, 'Judul', 120), cerita: text(body.cerita, 'Cerita', 1500, false), aktif: body.aktif === true };
+        if (foto) data.foto = foto;
+        if (body.id) {
+          const c = s.campaigns.find((x) => x.id === body.id) || fail('Campaign tidak ditemukan', 404);
+          buang = foto ? c.foto || '' : '';
+          Object.assign(c, data);
+        } else s.campaigns.push({ id: randomUUID(), ...data });
+      });
+      if (buang) await store.removeFile(buang);
+      return json({ ok: true });
+    }
+
+    if (route === 'campaign/delete') {
+      await store.update((s) => {
+        const c = (s.campaigns || []).find((x) => x.id === body.id) || fail('Campaign tidak ditemukan', 404);
+        if ((s.donasiKampanye || []).some((d) => d.campaignId === c.id)) Object.assign(c, { aktif: false, dihapus: true }); // catatan uangnya tetap disimpan
+        else s.campaigns.splice(s.campaigns.indexOf(c), 1);
+      });
+      return json({ ok: true });
+    }
+
+    if (route === 'donasi-campaign') {
+      let buang = '';
+      await store.update((s) => {
+        const d = (s.donasiKampanye || []).find((x) => x.id === body.id && x.status === 'menunggu') || fail('Donasi tidak ditemukan', 404);
+        if (body.terima === true) Object.assign(d, { status: 'masuk', verifiedAt: new Date().toISOString() });
+        else {
+          buang = d.proof;
+          s.donasiKampanye.splice(s.donasiKampanye.indexOf(d), 1);
+        }
+      });
+      if (buang) await store.removeFile(buang);
+      return json({ ok: true });
+    }
 
     if (route === 'join/status' || route === 'join/delete') {
       await store.update((s) => {

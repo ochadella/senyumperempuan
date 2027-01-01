@@ -190,7 +190,7 @@ export default function Page() {
             {error}
           </p>
         )}
-        {halaman === 'beranda' && <Home data={data} go={go} open={openEvent} />}
+        {halaman === 'beranda' && <Home data={data} act={act} go={go} open={openEvent} />}
         {halaman === 'event' && <Events data={data} act={act} go={go} open={open} setOpen={setOpen} />}
         {halaman === 'kalender' && <FlipCalendar events={data.events} open={openEvent} />}
         {halaman === 'selesai' && <Past data={data} go={go} />}

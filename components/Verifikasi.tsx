@@ -41,18 +41,37 @@ export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
     const donasi = isi.reduce((a, r) => a + (r.donasi || 0), 0);
     return { htm: total - donasi, donasi, total };
   };
-  const semuaUang = jumlahkan(sah);
+  const dariCampaign = (data.donasiMasuk || []).filter((d) => d.status === 'masuk');
+  const uangRegs = jumlahkan(sah);
+  const tambahan = dariCampaign.reduce((a, d) => a + d.jumlah, 0);
+  const semuaUang = { htm: uangRegs.htm, donasi: uangRegs.donasi + tambahan, total: uangRegs.total + tambahan };
   const perEvent = data.events
     .map((e) => ({ id: e.id, nama: e.title, ...jumlahkan(sah.filter((r) => r.eventId === e.id)) }))
-    .filter((x) => x.total);
+    .filter((x) => x.total)
+    .concat(
+      (data.campaigns || [])
+        .concat([...new Map(dariCampaign.map((d) => [d.campaignId, { id: d.campaignId, judul: d.judul } as NonNullable<Data['campaigns']>[number]])).values()].filter((x) => !(data.campaigns || []).some((c) => c.id === x.id)))
+        .map((c) => {
+          const n = dariCampaign.filter((d) => d.campaignId === c.id).reduce((a, d) => a + d.jumlah, 0);
+          return { id: c.id, nama: 'Campaign: ' + c.judul, htm: 0, donasi: n, total: n };
+        })
+        .filter((x) => x.total)
+    );
   const bulanDari = (r: Baris) => new Date(r.verifiedAt || r.createdAt).toLocaleDateString('en-CA').slice(0, 7);
-  const perBulan = [...new Set(sah.map(bulanDari))]
+  const bulanCampaign = (d: { verifiedAt: string }) => new Date(d.verifiedAt).toLocaleDateString('en-CA').slice(0, 7);
+  const perBulan = [...new Set([...sah.map(bulanDari), ...dariCampaign.map(bulanCampaign)])]
     .sort()
-    .map((b) => ({
-      id: b,
-      nama: new Date(b + '-15T12:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }),
-      ...jumlahkan(sah.filter((r) => bulanDari(r) === b)),
-    }));
+    .map((b) => {
+      const regsBulan = jumlahkan(sah.filter((r) => bulanDari(r) === b));
+      const n = dariCampaign.filter((d) => bulanCampaign(d) === b).reduce((a, d) => a + d.jumlah, 0);
+      return {
+        id: b,
+        nama: new Date(b + '-15T12:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }),
+        htm: regsBulan.htm,
+        donasi: regsBulan.donasi + n,
+        total: regsBulan.total + n,
+      };
+    });
   const kuota = event.quota ? Math.min(100, Math.round((list.length / event.quota) * 100)) : 0;
   const cek = list.length + antre ? Math.round((list.length / (list.length + antre)) * 100) : 0;
   const hari: Record<string, number> = {};
@@ -111,13 +130,12 @@ export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
         <article>
           <div className="um-atas">
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" /></svg>Menunggu dicek</span>
-            <em>{cek}% beres</em>
           </div>
           <strong>{antre}</strong>
           <div className="um-lajur">
             <i style={{ width: `${cek}%` }} />
           </div>
-          <small>{antre ? 'Cek di tabel bawah atau Pendaftar & bayar' : 'Semua bukti sudah dicek'}</small>
+          <small>{antre ? `${cek}% beres, cek di tabel bawah` : 'Semua bukti sudah dicek, 100% beres'}</small>
         </article>
         <article>
           <div className="um-atas">
@@ -239,13 +257,13 @@ export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
 
       <div className="daftar">
         <h3>
-          Semua uang masuk <small>seluruh event</small>
+          Semua uang masuk <small>seluruh event dan campaign</small>
         </h3>
         <p>
           HTM peserta <b>{rupiah(semuaUang.htm)}</b> · Donasi <b>{rupiah(semuaUang.donasi)}</b> · Total <b>{rupiah(semuaUang.total)}</b>
         </p>
         {[
-          ['Event', perEvent],
+          ['Dari', perEvent],
           ['Bulan', perBulan],
         ].map(([judul, baris]) => (
           <div className="geser" key={judul as string}>
@@ -275,7 +293,7 @@ export default function Verifikasi({ data, act }: { data: Data; act: Act }) {
             </table>
           </div>
         ))}
-        {!sah.length && <p>Belum ada uang masuk.</p>}
+        {!semuaUang.total && <p>Belum ada uang masuk.</p>}
       </div>
 
       {pilih && (

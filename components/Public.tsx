@@ -11,11 +11,12 @@ import Peta from './Peta';
 import Poster from './Poster';
 import Jalur from './Jalur';
 import Segera from './Segera';
+import Donasi from './Donasi';
 import GrupWA from './GrupWA';
 import Testimoni from './Testimoni';
 import '../app/panggung.css';
 
-export function Home({ data, go, open }: { data: Data; go: (p: string) => void; open: (id: string) => void }) {
+export function Home({ data, act, go, open }: { data: Data; act: Act; go: (p: string) => void; open: (id: string) => void }) {
   const now = new Date().toLocaleDateString('en-CA');
   const upcoming = data.events.filter(
     (e) => e.date >= now && e.status !== 'canceled' && !e.title.startsWith('[Contoh]'),
@@ -50,6 +51,7 @@ export function Home({ data, go, open }: { data: Data; go: (p: string) => void; 
           {upcoming.length < 3 && <Segera jumlah={3 - upcoming.length} />}
         </div>
       </section>
+      <Donasi data={data} act={act} />
       <GrupWA />
       <Testimoni list={data.testimoni} />
     </>

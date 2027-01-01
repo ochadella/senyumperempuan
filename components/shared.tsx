@@ -68,6 +68,8 @@ export type Sum = {
   balance: number;
 };
 export type Data = {
+  campaigns?: { id: string; judul: string; cerita: string; aktif: boolean; hasFoto: boolean; versi: string }[];
+  donasiMasuk?: { id: string; campaignId: string; judul: string; nama: string; jumlah: number; status: 'menunggu' | 'masuk'; createdAt: string; verifiedAt: string }[];
   user: User | null;
   events: Event[];
   myRegs: Reg[];

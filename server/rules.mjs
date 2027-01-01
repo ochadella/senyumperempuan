@@ -81,6 +81,7 @@ export function finance(state) {
         const date = today(new Date(r.verifiedAt)), d = r.donasi || 0;
         return [{ eventId: r.eventId, type: 'ticket', amount: r.amount - d, date }, { eventId: r.eventId, type: 'income', amount: d, date }].filter((x) => x.amount);
       }),
+    ...(state.donasiKampanye || []).filter((d) => d.status === 'masuk').map((d) => ({ eventId: '', type: 'income', amount: d.jumlah, date: today(new Date(d.verifiedAt)) })),
     ...state.ledger,
   ];
   const sum = (list) => {

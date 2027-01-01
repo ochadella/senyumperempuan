@@ -1,0 +1,52 @@
+.donasi-daftar { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; max-width: 1040px; margin: 28px auto 0; }
+.donasi-daftar.satu { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
+.donasi-daftar article { display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 18px 40px #5b12331f; }
+.donasi-daftar.satu article { flex-direction: row; }
+.donasi-daftar article > img { width: 100%; height: 220px; object-fit: cover; }
+.donasi-daftar.satu article > img { width: 46%; height: auto; min-height: 300px; }
+.donasi-daftar article > div { display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; padding: 26px; }
+.donasi-daftar h3 { margin: 0; color: #5b1233; font-size: 1.4rem; }
+.donasi-daftar p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin: 0; color: #6f5561; white-space: pre-line; }
+body .donasi-daftar button, body .donasi-kirim { margin-top: auto; padding: 12px 26px; border: 0; border-radius: 99px; background: linear-gradient(135deg, #c2366f, #6d1a3f) !important; color: #fff !important; font-weight: 700; }
+.donasi-latar { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: #2d0a1ab3; }
+.donasi-kotak { position: relative; width: min(620px, 100%); max-height: 92vh; overflow-y: auto; padding: 28px; border-radius: 26px; background: #fff; text-align: left; }
+.donasi-kotak form { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.donasi-kotak h3 { margin: 0; padding-right: 40px; color: #5b1233; }
+.donasi-cerita { margin: 0; color: #6f5561; white-space: pre-line; }
+body .donasi-tutup { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #fde8f0 !important; color: #6d1a3f !important; }
+.donasi-pilih { display: flex; flex-wrap: wrap; gap: 8px; }
+body .donasi-pilih button { margin: 0; padding: 8px 16px; border: 1px solid #e7b3c8; border-radius: 99px; background: #fff !important; color: #6d1a3f !important; font-size: 0.85rem; }
+body .donasi-pilih button.pas { border-color: #8e1d52; background: #8e1d52 !important; color: #fff !important; }
+.donasi-galat { margin: 0; color: #b0123c; font-weight: 600; }
+.donasi-makasih { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0 4px; text-align: center; }
+.donasi-makasih h3 { padding: 0; }
+.camp { display: flex; flex-direction: column; gap: 18px; }
+.camp textarea { min-height: 120px; }
+.camp-daftar { display: flex; flex-direction: column; gap: 12px; }
+.camp-daftar article { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 20px; background: #fff; box-shadow: 0 10px 26px #5b123312; }
+.camp-daftar article > img, .camp-daftar article > i { width: 76px; height: 76px; flex: none; border-radius: 14px; background: #fde8f0; object-fit: cover; }
+.camp-daftar article > div { display: flex; flex: 1; flex-direction: column; min-width: 180px; color: #3d0f27; }
+.camp-daftar small { color: #8a7580; }
+.camp-daftar strong { color: #8e1d52; font-size: 1.2rem; }
+.camp-daftar span, .camp-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
+.camp-daftar button, .camp-aksi button { margin: 0; }
+.camp-masuk { padding: 22px; border-radius: 24px; background: #fff; box-shadow: 0 12px 30px #5b123314; }
+.camp-masuk h3 { margin: 0 0 12px; }
+.camp-masuk table { width: 100%; border-collapse: collapse; }
+.camp-masuk th { padding: 12px; background: #fde8f0; color: #6d1a3f; text-align: left; }
+.camp-masuk td { padding: 12px; border-bottom: 1px solid #f3dbe5; vertical-align: middle; }
+.camp-masuk td small { display: block; color: #8a7580; }
+.camp-masuk td img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.camp-masuk .geser { overflow-x: auto; }
+@media (max-width: 700px) {
+  .donasi-daftar.satu article { flex-direction: column; }
+  .donasi-daftar.satu article > img { width: 100%; height: 220px; min-height: 0; }
+  .donasi-kotak { padding: 20px; }
+}
+body .donasi-tutup { display: grid !important; place-items: center; min-height: 0 !important; box-shadow: none !important; line-height: 1; }
+.donasi-pilih { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body .donasi-pilih button { min-height: 40px; padding: 8px 4px; box-shadow: none !important; transform: none !important; }
+@media (max-width: 520px) { .donasi-pilih { grid-template-columns: 1fr 1fr; } }
+html body .donasi-pilih button { border: 1.5px solid #e7b3c8 !important; }
+html body .donasi-pilih button.pas { border-color: #8e1d52 !important; }
+html body .donasi-kotak button.donasi-tutup { width: 36px !important; height: 36px !important; padding: 0 !important; }
