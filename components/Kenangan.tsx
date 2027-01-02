@@ -9,7 +9,6 @@ const keadaan = (r: Reg, e?: Event) => {
   if (!e) return 'Dibatalkan';
   if (r.status !== 'confirmed') return statusLabel[r.status];
   if (!r.attendedAt) return 'Lihat tiket';
-  if (!e.docLink) return '🔒 Menunggu dokumentasi';
   return 'Rangkai buket';
 };
 
@@ -96,24 +95,7 @@ export function Tickets({ data, act }: { data: Data; act: Act }) {
               </p>
             </div>
           )}
-          {e.docLink ? (
-            <Rangkai reg={r} judul={e.title} act={act} />
-          ) : (
-            <div className="tutup-kios">
-              <div className="awning" />
-              <div className="rolling">
-                <div className="papan-tutup">
-                  <b>Tutup dulu ya</b>
-                  Kios bunganya buka sebentar lagi.
-                </div>
-                <ul>
-                  <li className="sudah">✓ Kamu hadir</li>
-                  {e.materialLink && <li className="sudah">✓ Sertifikat</li>}
-                  <li className={e.docLink ? 'sudah' : ''}>{e.docLink ? '✓' : '⏳'} Dokumentasi</li>
-                </ul>
-              </div>
-            </div>
-          )}
+          <Rangkai reg={r} judul={e.title} act={act} />
         </div>
       )}
     </section>

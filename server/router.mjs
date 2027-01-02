@@ -393,8 +393,6 @@ export async function handle(req, parts) {
         r.rating = Math.min(5, Math.max(1, num(body.rating, 'Rating')));
         r.feedback = text(body.feedback, 'Saran', 1000, false);
         r.anonymous = body.anonymous === 'on';
-        const ev = s.events.find((e) => e.id === r.eventId);
-        if (!ev?.docLink) fail('Dokumentasi belum keluar');
         const angka = (n, a, z) => Math.min(z, Math.max(a, Number(n) || 0));
         r.buket = (Array.isArray(body.buket) ? body.buket : []).slice(0, 15).filter((b) => /^[a-z-]{3,20}$/.test(b?.id)).map((b, i) => ({
           kunci: i + 1, id: b.id, x: angka(b.x, 0, 100), y: angka(b.y, 0, 100), putar: angka(b.putar, -360, 360), besar: angka(b.besar, 0.6, 1.5),
