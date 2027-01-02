@@ -319,8 +319,8 @@ body .muncul .silang {
     display: none;
   }
   .meja-stage {
-    width: 122%;
-    margin-left: 2%;
+    width: 100%;
+    margin-left: 0;
   }
   .meja-petunjuk {
     margin: 8px 10px 14px;

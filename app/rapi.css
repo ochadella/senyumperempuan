@@ -1014,7 +1014,8 @@ html body .modal .modal-aksi .modal-form {
     gap: 24px;
     margin-bottom: 48px;
   }
-  html body .jalur li {
+  html body .jalur li,
+  html body .jalur li:nth-child(even) {
     translate: none;
   }
   .jalur li::after {
@@ -1919,7 +1920,7 @@ html body .kepala.motif-foto > img.potret.p3 {
     padding: 28px 0 24px;
   }
   .meja .meja-stage {
-    width: 112vw;
+    width: 100%;
     margin-left: 0;
   }
   .meja .hiasan {

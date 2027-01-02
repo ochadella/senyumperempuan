@@ -709,3 +709,6 @@ html body .acara-bulan button:hover { rotate: 0deg; translate: 0 -6px; }
 .mitra { padding: 10px 16px 50px; }
 .mitra > div { max-width: 1100px; margin: 0 auto; overflow-x: auto; }
 .mitra img { display: block; width: 100%; min-width: 640px; mix-blend-mode: multiply; }
+@media (max-width: 820px) {
+  html body .mitra img { min-width: 0; width: 100%; }
+}
