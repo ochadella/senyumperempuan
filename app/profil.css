@@ -36,3 +36,6 @@ html body .profil-kotak button { width: auto; margin: 0; padding: 12px 26px !imp
 .admin .profil-admin { width: 100%; max-width: none; margin: 0; padding: 0; }
 .admin .profil-admin .profil-nama h2 { margin: 14px 0 0; }
 html body .admin .profil-admin .profil-form :is(input, textarea) { padding: 12px 16px !important; border: 1px solid #ecd3de !important; border-radius: 14px !important; background: #fff; }
+
+.profil-donasi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0; padding: 20px 28px; border-radius: 24px; background: linear-gradient(135deg, #b3376c, #5b1233); color: #fff; }
+.profil-donasi b { font-size: 1.7rem; }

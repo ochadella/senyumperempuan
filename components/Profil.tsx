@@ -1,5 +1,5 @@
 'use client';
-import { Act, Data, photoOf, tanggal, values } from './shared';
+import { Act, Data, photoOf, rupiah, tanggal, values } from './shared';
 import UbahSandi from './UbahSandi';
 import DataDiri from './DataDiri';
 import { Sampul, Potret } from './FotoProfil';
@@ -47,6 +47,10 @@ export default function Profil({ data, act }: { data: Data; act: Act }) {
             </span>
           ))}
         </div>
+      </div>
+      <div className="profil-donasi">
+        <span>Total donasi bersama Senyum Perempuan</span>
+        <b>{rupiah(data.totalDonasi || 0)}</b>
       </div>
       <div className="profil-isi">
         <DataDiri user={user} act={act} />

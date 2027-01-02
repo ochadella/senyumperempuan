@@ -97,6 +97,7 @@ function snapshot(state, user) {
     myRegs: mine.map(({ proof, ...r }) => r),
     settings: { payInfo: state.settings.payInfo, hasQris: !!state.settings.qris },
     google: !!process.env.GOOGLE_CLIENT_ID,
+    ...(user ? { totalDonasi: state.regs.filter((r) => r.status === 'confirmed').reduce((n, r) => n + (r.donasi || 0), 0) + (state.donasiKampanye || []).filter((d) => d.status === 'masuk').reduce((n, d) => n + d.jumlah, 0) } : {}),
     campaigns: (state.campaigns || []).filter((c) => !c.dihapus && (admin || c.aktif)).map(({ foto, ...c }) => ({ ...c, hasFoto: !!foto, versi: foto ? foto.slice(0, 8) : '' })),
     testimoni: state.regs.filter((r) => r.tampil && r.rating && r.feedback).slice(-6).reverse().map((r) => ({
       rating: r.rating, feedback: r.feedback, buket: r.buket || [], pita: r.pita || '',
@@ -417,7 +418,7 @@ export async function handle(req, parts) {
     if (route === 'kirim-donasi') {
       const nama = text(body.nama, 'Nama', 60);
       const jumlah = num(body.jumlah, 'Nominal');
-      if (jumlah < 1000) fail('Donasi minimal Rp1.000');
+      if (jumlah < 5000) fail('Donasi minimal Rp5.000');
       const periksa = (s) => {
         if (!(s.campaigns || []).some((c) => c.id === body.campaignId && c.aktif && !c.dihapus)) fail('Campaign tidak ditemukan', 404);
         if ((s.donasiKampanye || []).filter((d) => d.status === 'menunggu').length >= 300) fail('Sedang ramai, coba lagi nanti', 429);

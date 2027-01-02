@@ -50,3 +50,7 @@ body .donasi-pilih button { min-height: 40px; padding: 8px 4px; box-shadow: none
 html body .donasi-pilih button { border: 1.5px solid #e7b3c8 !important; }
 html body .donasi-pilih button.pas { border-color: #8e1d52 !important; }
 html body .donasi-kotak button.donasi-tutup { width: 36px !important; height: 36px !important; padding: 0 !important; }
+
+.donasi-kotak .donasi-pilih { display: flex; flex-wrap: wrap; }
+.donasi-kotak .donasi-pilih button { flex: 1 1 28%; }
+@media (min-width: 640px) { .donasi-kotak .donasi-pilih button { flex-basis: 0; } }

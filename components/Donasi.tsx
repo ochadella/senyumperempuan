@@ -50,10 +50,10 @@ function Formulir({ c, data, act, tutup }: { c: Campaign; data: Data; act: Act; 
             </label>
             <label>
               Nominal donasi
-              <input type="number" min="1000" value={jumlah} onChange={(e) => setJumlah(e.target.value)} placeholder="Nominal" required />
+              <input type="number" min="5000" value={jumlah} onChange={(e) => setJumlah(e.target.value)} placeholder="Minimal Rp5.000" required />
             </label>
             <div className="donasi-pilih">
-              {[10000, 25000, 50000, 100000].map((n) => (
+              {[5000, 10000, 25000, 50000, 100000].map((n) => (
                 <button type="button" key={n} className={Number(jumlah) === n ? 'pas' : ''} onClick={() => setJumlah(String(n))}>
                   {rupiah(n)}
                 </button>
